@@ -1,1148 +1,355 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LeonidaGPS — Mapa Offline, Rotas GPS &amp; Guia para GTA 6</title>
-  <meta name="description" content="Experimente a vitrine interativa do LeonidaGPS: mapa Dia/Noite de Leonida, códigos PS5/Xbox, estatísticas de veículos e 28 guias visuais. App não oficial para Android." />
-  <meta name="theme-color" content="#080414" />
-  <link rel="icon" type="image/png" href="./assets/icon.png" />
-  <link rel="canonical" href="https://leonidagps.github.io/companion/" />
-  <meta property="og:title" content="LeonidaGPS — Mapa Offline, Rotas GPS &amp; Guia para GTA 6" />
-  <meta property="og:description" content="Teste o mapa interativo de Leonida e códigos PS5/Xbox. Baixe grátis na Google Play para os 5.500+ pontos offline." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://leonidagps.github.io/companion/" />
-  <meta property="og:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #080414;
-      --surface: rgba(21, 12, 44, 0.80);
-      --surface-strong: rgba(26, 15, 52, 0.94);
-      --text: #f7f4ff;
-      --muted: #b8abdb;
-      --cyan: #00e5ff;
-      --pink: #ff2e93;
-      --orange: #ff7a45;
-      --gold: #ffc744;
-      --purple: #c084fc;
-      --emerald: #34d399;
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 15px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 65% 50% at 8% 10%, rgba(255, 46, 147, 0.24), transparent 65%),
-        radial-gradient(ellipse 65% 55% at 92% 16%, rgba(0, 229, 255, 0.22), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 50% 96%, rgba(192, 132, 252, 0.18), transparent 65%);
-      overflow-x: hidden;
-      padding: 18px 16px 56px;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.9), transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.9), transparent 80%);
-    }
-
-    .wrap { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
-
-    /* Navbar */
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px 10px 12px;
-      margin-bottom: 24px;
-      border-radius: 999px;
-      background: rgba(16, 9, 34, 0.80);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.40);
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-family: "Outfit", sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      box-shadow: 0 0 16px rgba(255, 46, 147, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .brand span { color: var(--cyan); }
-
-    .nav-links { display: flex; align-items: center; gap: 4px; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 999px;
-      transition: color 0.16s ease, background 0.16s ease;
-    }
-    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
-
-    .nav-right { display: flex; align-items: center; gap: 8px; }
-    .lang-toggle {
-      display: inline-flex;
-      padding: 3px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      gap: 2px;
-    }
-    .lang-toggle button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-toggle button.active {
-      background: rgba(0, 229, 255, 0.18);
-      color: var(--cyan);
-      box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.38);
-    }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 15px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      color: #090416;
-      background: linear-gradient(95deg, var(--pink), var(--orange));
-      box-shadow: 0 6px 18px rgba(255, 46, 147, 0.30);
-      white-space: nowrap;
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(150deg, rgba(28, 15, 58, 0.86), rgba(14, 7, 32, 0.94));
-      border: 1px solid var(--border-strong);
-      padding: 40px 38px;
-      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(20px);
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 8%; right: 8%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
-      opacity: 0.9;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); background: rgba(0, 229, 255, 0.10);
-      border: 1px solid rgba(0, 229, 255, 0.36); padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
-    }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulse 2.2s infinite; }
-    h1 {
-      margin: 0 0 12px; font-family: "Outfit", sans-serif;
-      font-size: clamp(40px, 6vw, 60px); font-weight: 900; line-height: 1.02; letter-spacing: -0.03em;
-    }
-    h1 span {
-      background: linear-gradient(95deg, var(--cyan) 0%, #9df6ff 55%, var(--pink) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero-sub { margin: 0 0 20px; font-size: 16.5px; color: var(--muted); max-width: 540px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .pill {
-      font-size: 12px; font-weight: 600; color: #e6ddfb;
-      background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      padding: 13px 22px; border-radius: 15px; font-size: 15px; font-weight: 700; text-decoration: none;
-      border: 0; cursor: pointer; font-family: inherit;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
-    }
-    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .btn-primary { color: #090416; background: linear-gradient(95deg, var(--pink), var(--orange)); box-shadow: 0 12px 28px rgba(255, 46, 147, 0.36); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(255, 46, 147, 0.50); }
-    .btn-secondary { color: var(--cyan); background: rgba(0, 229, 255, 0.09); border: 1px solid rgba(0, 229, 255, 0.42); }
-    .btn-secondary:hover { transform: translateY(-2px); background: rgba(0, 229, 255, 0.16); }
-    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 11px; }
-
-    /* Hero phone */
-    .phone-stage { position: relative; display: flex; justify-content: center; align-items: center; padding: 8px 0; }
-    .phone-glow {
-      position: absolute; width: 260px; height: 340px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.30), rgba(255, 46, 147, 0.20) 55%, transparent 75%);
-      filter: blur(28px);
-    }
-    .phone-frame {
-      position: relative; z-index: 1; width: 256px; padding: 9px; border-radius: 36px;
-      background: linear-gradient(155deg, #2d2645, #120d22);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.20);
-      cursor: zoom-in; transition: transform 0.22s ease;
-    }
-    .phone-frame:hover { transform: translateY(-4px) scale(1.015); }
-    .phone-frame img { display: block; width: 100%; border-radius: 28px; aspect-ratio: 540 / 1049; object-fit: cover; }
-    .float-chip {
-      position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
-      background: rgba(16, 9, 34, 0.92); border: 1px solid var(--border-strong);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); white-space: nowrap;
-    }
-    .float-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
-    .fc-1 { top: 38px; left: -10px; }
-    .fc-2 { bottom: 64px; right: -12px; }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 17px 12px; text-align: center; }
-    .stat strong { display: block; font-family: "Outfit", sans-serif; font-size: 27px; font-weight: 900; line-height: 1.08; margin-bottom: 3px; }
-    .stat span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-    .c-cyan strong { color: var(--cyan); }
-    .c-pink strong { color: var(--pink); }
-    .c-gold strong { color: var(--gold); }
-    .c-purple strong { color: var(--purple); }
-
-    /* Section headings */
-    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
-    .sec-head h2 { margin: 0 0 3px; font-family: "Outfit", sans-serif; font-size: clamp(24px, 3.4vw, 31px); font-weight: 800; letter-spacing: -0.02em; }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
-    section { margin-bottom: 42px; }
-
-    /* INTERACTIVE VITRINE MAP */
-    .map-shell {
-      background: var(--surface-strong);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
-    }
-    .map-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(12, 6, 28, 0.90);
-    }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-    .chip .cdot { width: 8px; height: 8px; border-radius: 50%; }
-    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
-    .chip.active {
-      color: #fff;
-      background: rgba(0, 229, 255, 0.16);
-      border-color: var(--cyan);
-    }
-    .chip.locked {
-      color: #d8c9ff;
-      border-style: dashed;
-      border-color: rgba(255, 46, 147, 0.45);
-      background: rgba(255, 46, 147, 0.08);
-    }
-    .map-controls { display: inline-flex; align-items: center; gap: 6px; }
-    .ctrl-btn {
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      min-width: 34px;
-    }
-    .ctrl-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .ctrl-btn.day-active { border-color: var(--gold); color: var(--gold); background: rgba(255, 199, 68, 0.12); }
-    .ctrl-btn.night-active { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 229, 255, 0.12); }
-
-    .map-viewport {
-      position: relative;
-      height: 520px;
-      overflow: hidden;
-      background: #4e95af;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-    }
-    .map-viewport.night { background: #1c1f57; }
-    .map-viewport.dragging { cursor: grabbing; }
-
-    .map-stage {
-      position: absolute;
-      top: 0; left: 0;
-      width: 640px; height: 640px;
-      transform-origin: 0 0;
-      will-change: transform;
-    }
-    .map-stage img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      -webkit-user-drag: none;
-    }
-    .map-pin {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2.5px solid #fff;
-      background: var(--pc, var(--cyan));
-      box-shadow: 0 0 12px var(--pc, var(--cyan)), 0 4px 10px rgba(0, 0, 0, 0.55);
-      transform: translate(-50%, -50%) scale(calc(1 / var(--inv-scale, 1)));
-      cursor: pointer;
-      padding: 0;
-      transition: filter 0.15s ease;
-    }
-    .map-pin:hover, .map-pin.selected {
-      filter: brightness(1.25);
-      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.35), 0 0 18px var(--pc, var(--cyan));
-      z-index: 6;
-    }
-
-    /* Inline marker detail popup */
-    .pin-card {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      width: min(360px, calc(100% - 28px));
-      background: rgba(16, 8, 36, 0.96);
-      border: 1px solid rgba(0, 229, 255, 0.42);
-      border-radius: 18px;
-      padding: 15px 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(14px);
-      z-index: 15;
-      display: none;
-    }
-    .pin-card.open { display: block; }
-    .pin-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
-    .pin-kicker {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); display: block; margin-bottom: 2px;
-    }
-    .pin-card h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 17px; line-height: 1.2; }
-    .pin-close {
-      border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text);
-      width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; flex-shrink: 0;
-    }
-    .pin-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .pin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    /* Locked upsell banner inside map */
-    .map-lock-banner {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(460px, calc(100% - 28px));
-      background: rgba(24, 10, 48, 0.96);
-      border: 1px solid rgba(255, 46, 147, 0.65);
-      border-radius: 16px;
-      padding: 13px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 16;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.60);
-    }
-    .map-lock-banner.open { display: flex; flex-wrap: wrap; }
-    .map-lock-banner strong { display: block; font-size: 13.5px; color: #fff; }
-    .map-lock-banner span { font-size: 12px; color: var(--muted); }
-
-    .map-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: rgba(12, 6, 28, 0.92);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* CHEAT CODES VITRINE */
-    .platform-switch {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
-      gap: 3px;
-    }
-    .platform-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 16px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-    .platform-switch button.active-ps { background: rgba(0, 150, 255, 0.24); color: #7dd3fc; box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.45); }
-    .platform-switch button.active-xb { background: rgba(34, 197, 94, 0.22); color: #86efac; box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.45); }
-
-    .cheats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .cheat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .cheat-card h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 15.5px; font-weight: 800; }
-    .cheat-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-    .code-box {
-      margin-top: auto;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(8, 4, 20, 0.78);
-      border: 1px solid rgba(0, 229, 255, 0.22);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
-      color: #dffaff;
-      line-height: 1.45;
-    }
-    .cheat-card.locked-card {
-      background: linear-gradient(145deg, rgba(255, 46, 147, 0.14), rgba(16, 8, 36, 0.92));
-      border: 1px dashed rgba(255, 46, 147, 0.58);
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 22px 16px;
-    }
-    .cheat-card.locked-card strong { font-family: "Outfit", sans-serif; font-size: 20px; color: #fff; }
-
-    /* Vehicles Stats Teaser */
-    .veh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-    .veh-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .veh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
-    .veh-top h3 { margin: 0; font-family: "Outfit", sans-serif; font-size: 17px; font-weight: 800; }
-    .veh-top span { font-size: 12px; color: var(--muted); }
-    .veh-tag {
-      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      color: var(--gold); background: rgba(255, 199, 68, 0.12); border: 1px solid rgba(255, 199, 68, 0.35);
-      white-space: nowrap;
-    }
-    .bar-row { margin-bottom: 8px; }
-    .bar-row:last-child { margin-bottom: 0; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
-    .bar-label strong { color: var(--text); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    /* Gallery */
-    .scroll-btns { display: inline-flex; gap: 8px; }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-      font-size: 18px; cursor: pointer; display: grid; place-items: center;
-    }
-    .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .gallery {
-      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: 6px 2px 14px; scrollbar-width: thin; scrollbar-color: rgba(0, 229, 255, 0.35) transparent;
-    }
-    .shot-card {
-      flex: 0 0 228px; scroll-snap-align: start;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 10px 10px 14px; cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .shot-card:hover { transform: translateY(-4px); border-color: rgba(0, 229, 255, 0.50); }
-    .shot-frame { border-radius: 17px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 10px; }
-    .shot-frame img { display: block; width: 100%; aspect-ratio: 540 / 1049; object-fit: cover; }
-    .shot-card h3 { margin: 0 0 2px; font-family: "Outfit", sans-serif; font-size: 14.5px; font-weight: 800; padding: 0 4px; }
-    .shot-card p { margin: 0; font-size: 12px; color: var(--muted); padding: 0 4px; line-height: 1.4; }
-
-    /* Bottom CTA */
-    .cta-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-      padding: 28px 32px; border-radius: var(--radius-xl);
-      background: linear-gradient(125deg, rgba(255, 46, 147, 0.18), rgba(20, 10, 44, 0.94) 48%, rgba(0, 229, 255, 0.18));
-      border: 1px solid var(--border-strong); margin-bottom: 28px;
-    }
-    .cta-banner h2 { margin: 0 0 4px; font-family: "Outfit", sans-serif; font-size: clamp(22px, 3vw, 28px); font-weight: 900; }
-    .cta-banner p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-    footer { text-align: center; font-size: 13px; color: rgba(184, 171, 219, 0.80); padding-top: 20px; border-top: 1px solid var(--border); }
-    .footer-links { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
-    footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
-    .sep { opacity: 0.38; }
-    .disclaimer { font-size: 12px; margin: 12px auto 0; max-width: 720px; opacity: 0.78; line-height: 1.5; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 90; display: none;
-      align-items: center; justify-content: center; padding: 20px;
-      background: rgba(5, 2, 14, 0.92); backdrop-filter: blur(10px);
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-inner { max-width: 400px; width: 100%; text-align: center; }
-    .lightbox img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.20); }
-    .lightbox-cap { margin-top: 10px; font-weight: 700; font-size: 14px; }
-    .lb-close {
-      position: fixed; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(20, 10, 44, 0.92); color: #fff; font-size: 22px; cursor: pointer;
-    }
-
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.55; } }
-
-    @media (max-width: 900px) {
-      .hero { padding: 30px 24px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .cheats-grid, .veh-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-      .fc-1 { left: 2%; }
-      .fc-2 { right: 2%; }
-    }
-    @media (max-width: 620px) {
-      .nav { border-radius: 20px; top: 8px; }
-      .nav-cta { display: none; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .cheats-grid, .veh-grid { grid-template-columns: 1fr; }
-      .map-viewport { height: 400px; }
-      .actions { flex-direction: column; }
-      .btn { width: 100%; }
-      .fc-1, .fc-2, .scroll-btns { display: none; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LeonidaGPS — Mapa Offline, Rotas GPS &amp; Guia para GTA 6</title>
+<meta name="description" content="Experimente a vitrine interativa do LeonidaGPS: mapa Dia/Noite de Leonida, rota GPS, guias visuais, wiki com fotos reais e estúdio de compartilhamento. App não oficial para Android." />
+<meta name="theme-color" content="#080414" />
+<link rel="icon" type="image/png" href="./assets/icon.png" />
+<link rel="canonical" href="https://leonidagps.github.io/companion/" />
+<meta property="og:title" content="LeonidaGPS — Mapa Offline, Rotas GPS &amp; Guia para GTA 6" />
+<meta property="og:description" content="Teste o mapa interativo de Leonida. Baixe grátis na Google Play para os 5.500+ pontos offline." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://leonidagps.github.io/companion/" />
+<meta property="og:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+<style>
+:root{--bg:#080414;--card:#150a2b;--card2:#1c0f38;--pink:#ff2d8f;--orange:#ff9f1c;--cyan:#19e3d1;--violet:#a78bfa;--txt:#f3eefc;--mut:#a79bc4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,#3a0f4f55,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:50;background:#080414d9;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+nav .wrap{display:flex;align-items:center;gap:14px;height:58px}
+nav img{width:32px;height:32px;border-radius:9px}
+nav b{font-size:17px}
+nav .links{margin-left:auto;display:flex;gap:16px;font-size:14px;color:var(--mut)}
+nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange));box-shadow:0 6px 24px #ff2d8f44}
+.btn.ghost{background:#ffffff10;box-shadow:none;border:1px solid #ffffff25}
+.btn.sm{padding:7px 14px;font-size:13px}
+.lang{background:#ffffff12;border:1px solid #ffffff25;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:16px 0 22px;font-size:17px;max-width:540px}
+.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.stats div b{display:block;font-size:26px;color:var(--cyan)}
+.stats div{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.phones{display:flex;gap:12px;justify-content:center;align-items:flex-end}
+.phones img{width:31%;border-radius:20px;border:2px solid #ffffff1c;box-shadow:0 20px 50px #000a}
+.phones img:nth-child(2){width:36%;transform:translateY(-18px)}
+section{padding:48px 0}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.5px}
+.sub{color:var(--mut);margin:8px 0 22px;max-width:700px}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin-bottom:6px}
+/* MAP */
+.stage{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #ffffff20;background:#4f96ad;touch-action:none;box-shadow:0 30px 80px #000a}
+.world{position:absolute;left:0;top:0;width:2048px;height:2048px;transform-origin:0 0;cursor:grab;will-change:transform}
+.world img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rl{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));font:700 26px "Arial Narrow",Impact,sans-serif;letter-spacing:2px;color:#ffffffc8;text-shadow:0 1px 3px #000c,0 0 8px #0008;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #000a;transition:transform .15s}
+.pin{transform:scale(var(--inv,1))}.pin:hover,.pin.on{transform:scale(calc(var(--inv,1)*1.25));z-index:5}
+.pin svg{width:18px;height:18px;fill:#fff;position:static}
+.pin .n{position:absolute;top:-12px;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#052;font:800 12px system-ui;display:none;place-items:center;border:2px solid #0c2a35}
+.route .pin .n{display:grid}
+.peg{position:absolute;width:30px;height:46px;margin:-40px 0 0 -15px;pointer-events:none;display:none}
+.peg i{position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:#ff8a00;border:2px solid #7a3d00}
+.peg b{position:absolute;left:0;top:18px;width:30px;height:28px;border-radius:13px 13px 6px 6px;background:#ff8a00;border:2px solid #7a3d00}
+.hud{position:absolute;left:14px;right:14px;top:14px;z-index:10;pointer-events:none}
+.search{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#12102aF0;border:1px solid #ffffff18;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px #0008}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:15px;min-width:0}
+.search svg{width:20px;fill:#c9b8ff}
+.pills{pointer-events:auto;display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.pill{flex:none;padding:8px 15px;border-radius:999px;background:#12102aE6;border:1px solid #ffffff1c;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.pill.on{border-color:var(--pink);background:#3a0f3cE6}
+.pill.lock{opacity:.7}
+.dock{position:absolute;right:14px;bottom:90px;z-index:10;display:flex;flex-direction:column;gap:6px;background:#12102aF0;border-radius:30px;padding:8px;border:1px solid #ffffff18}
+.dock button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.dock button.on{background:#19e3d133;color:var(--cyan)}
+.dock button svg{width:22px;fill:currentColor}
+.bottombar{position:absolute;left:14px;bottom:14px;z-index:10;display:flex;gap:10px;align-items:center}
+.chip{background:#12102aF0;border:1px solid #ffffff18;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14px}
+.chip.guide{background:#2a0f3aF0;border-color:#ff2d8f88}
+.chip.guide small{display:block;color:var(--orange);font-weight:600;font-size:11px}
+.routecard{position:absolute;left:14px;right:80px;bottom:72px;z-index:11;background:#150a2bF5;border:1px solid #ff2d8f66;border-radius:18px;padding:11px 16px;display:none;align-items:center;gap:10px}
+.routecard b{font-size:14px}.routecard small{display:block;color:var(--mut);font-size:12px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:92%;overflow:auto;background:linear-gradient(180deg,#3a0f4a,#150a2b 30%);border-radius:26px 26px 0 0;padding:18px 20px 20px;transform:translateY(105%);transition:transform .3s;box-shadow:0 -14px 40px #000a}
+.sheet.open{transform:none}
+.sheet .grab{width:60px;height:5px;border-radius:9px;background:#ffffff40;margin:-6px auto 14px}
+.sheet .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff10;color:#fff;cursor:pointer;font-size:16px}
+.sheet .cat{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--pink);text-transform:uppercase}
+.sheet h3{font-size:24px;margin:2px 40px 2px 0}
+.sheet .reg{color:var(--mut);font-size:13px;margin-bottom:10px}
+.sheet img.ph{width:100%;max-height:230px;object-fit:cover;border-radius:16px;margin:8px 0;background:#000}
+.sheet p{color:#dcd2f0;font-size:14px}
+.sheet .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.code{margin-top:12px;border-left:3px solid var(--cyan);background:#ffffff0a;border-radius:12px;padding:10px 14px;font-size:13px;color:#cfd}
+.code b{font:700 26px ui-monospace,monospace;letter-spacing:6px;color:var(--cyan);display:block}
+.hint{font-size:12px;color:var(--mut);margin-top:10px;text-align:center}
+/* guide */
+.gwrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.gcard{background:linear-gradient(180deg,#201046,#12102a);border:2px solid #19e3d1aa;border-radius:26px;overflow:hidden;max-width:420px;margin:auto;box-shadow:0 20px 60px #000a}
+.gcard .top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ff2d8f55}
+.gcard .top small{color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:1px}
+.gcard .top b{font-size:15px}
+.gcard .im{position:relative;height:210px;background:#000 center/cover}
+.gcard .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12102a,transparent 55%)}
+.gcard .im span{position:absolute;left:14px;bottom:12px;z-index:2;background:var(--cyan);color:#022;font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px}
+.gcard .body{padding:6px 18px 14px;min-height:210px}
+.gcard h4{font-size:19px;text-transform:uppercase;margin:6px 0 10px}
+.res{background:#13304a;border:1px solid #19e3d166;border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+.res b{color:var(--cyan);font-size:11px;letter-spacing:1px;display:block}
+.step{display:flex;gap:10px;font-size:14px;margin:7px 0;color:#e6dcf7}
+.step i{flex:none;font-style:normal;border:1px solid var(--cyan);color:var(--cyan);border-radius:8px;font:700 11px system-ui;padding:3px 7px;height:fit-content}
+.gcard .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid #ff2d8f55;color:var(--mut);font-size:13px}
+.gcard .nav button{background:none;border:0;color:var(--cyan);font-size:24px;cursor:pointer}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff30}.dots i.on{background:var(--cyan);width:20px;border-radius:9px}
+ul.feat{list-style:none;display:grid;gap:12px;margin-top:6px}
+ul.feat li{display:flex;gap:12px;color:#dcd2f0}
+ul.feat li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#19e3d122;color:var(--cyan);display:grid;place-items:center;font-weight:800}
+/* wiki */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vc{background:var(--card);border:1px solid #ffffff14;border-radius:20px;overflow:hidden}
+.vc .pic{position:relative;height:170px;background:radial-gradient(circle at 50% 60%,#3b2a66,#150a2b);display:grid;place-items:center}
+.vc .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.vc .b1,.vc .b2{position:absolute;top:10px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
+.vc .b1{left:10px;background:#000a;letter-spacing:1px}.vc .b2{right:10px;border:1px solid var(--violet);color:var(--violet)}
+.vc .in{padding:14px 16px 16px}
+.vc h4{font-size:18px}.vc small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font-size:11px;font-weight:700;padding:3px 9px;border-radius:9px;border:1px solid #ffffff30;color:#ddd}
+.chips .g{color:#4ade80;border-color:#4ade80}.chips .v{color:var(--violet);border-color:var(--violet)}.chips .r{color:#fb7185;border-color:#fb7185}
+.bar{display:grid;grid-template-columns:78px 1fr 30px;gap:8px;align-items:center;font-size:11px;color:var(--mut);margin:4px 0}
+.bar div{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden}.bar div i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:9px}
+.bar em{font-style:normal;color:#fff;text-align:right}
+/* studio */
+.sgrid{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}
+.story{width:300px;aspect-ratio:9/16;margin:auto;border-radius:26px;position:relative;overflow:hidden;border:1px solid #ffffff30;background:#000 center/cover;box-shadow:0 24px 60px #000b}
+.story:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 30%,#000d 100%)}
+.story .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:22px 16px}
+.story .wm{height:28px}
+.story .big{margin-top:auto;font:800 62px system-ui;text-shadow:0 4px 18px #000}
+.story .lab{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:800;margin-bottom:10px}
+.story .tag2{font-size:11px;border:1px solid #fff6;border-radius:999px;padding:4px 12px;background:#0007;margin-bottom:10px}
+.story .box{width:100%;background:#12102aE6;border:1px solid var(--cyan);border-radius:14px;padding:10px 12px}
+.story .box .pb{height:7px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin:6px 0 8px}.story .box .pb i{display:block;height:100%;width:7%;background:var(--pink)}
+.story .box .t{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.story .box .t b{display:block;color:#fff;font-size:14px}
+.story .foot{font-size:10px;margin-top:10px;color:#fff;letter-spacing:1px}
+.ctl label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px;font-weight:700;letter-spacing:1px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0a;color:#fff;cursor:pointer;font-weight:600;font-size:13px}
+.seg button.on{border-color:var(--pink);background:#ff2d8f33}
+.wps{display:flex;gap:10px}.wps img{width:62px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.wps img.on{border-color:var(--cyan)}
+.ctl input{width:100%;max-width:300px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0a;color:#fff;font-size:15px}
+/* cheats */
+.keys{display:flex;gap:5px;flex-wrap:wrap}
+.k{min-width:32px;height:32px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font:800 13px system-ui;background:#2a2150;border:1px solid #ffffff30;color:#fff}
+.k.round{border-radius:50%}.k.A{color:#4ade80;border-color:#4ade80}.k.B{color:#f87171;border-color:#f87171}.k.X{color:#60a5fa;border-color:#60a5fa}.k.Y{color:#facc15;border-color:#facc15}
+.cheat{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:14px 16px}
+.cheat h4{margin-bottom:10px;font-size:16px}
+.lockcard{background:repeating-linear-gradient(45deg,#150a2b,#150a2b 12px,#1a0e33 12px,#1a0e33 24px);display:grid;place-items:center;text-align:center;color:var(--mut)}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
+.gal img{height:420px;border-radius:20px;border:1px solid #ffffff20;cursor:zoom-in}
+.cta{margin:30px 0 10px;background:linear-gradient(120deg,#3a0f4f,#7a1d4a);border-radius:28px;padding:40px;text-align:center;border:1px solid #ffffff20}
+.cta h2{margin-bottom:10px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:12px;text-align:center}
+footer a{text-decoration:underline}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:100}#lb img{max-height:92vh;max-width:94vw;border-radius:16px}
+@media(max-width:860px){.hero,.gwrap,.sgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.stage{height:560px}nav .links{display:none}.cta{padding:26px 16px}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav" aria-label="Principal">
-      <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" alt="LeonidaGPS" />
-        <div>Leonida<span>GPS</span></div>
-      </a>
-      <div class="nav-links">
-        <a href="#mapa" data-pt="Mapa Demo" data-en="Demo Map">Mapa Demo</a>
-        <a href="#codigos" data-pt="Códigos" data-en="Cheats">Códigos</a>
-        <a href="#capturas" data-pt="Capturas" data-en="Screenshots">Capturas</a>
-        <a href="./privacy_policy.html" data-pt="Privacidade" data-en="Privacy">Privacidade</a>
-      </div>
-      <div class="nav-right">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button id="btnPt" type="button" class="active">PT-BR</button>
-          <button id="btnEn" type="button">EN</button>
-        </div>
-        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer" data-pt="Baixar" data-en="Download">Baixar</a>
-      </div>
-    </nav>
+<nav><div class="wrap">
+<img src="./assets/icon.png" alt="LeonidaGPS"><b>LeonidaGPS</b>
+<div class="links"><a href="#mapa" data-en="Map">Mapa</a><a href="#guias" data-en="Guides">Guias</a><a href="#wiki">Wiki</a><a href="#estudio" data-en="Studio">Estúdio</a><a href="#codigos" data-en="Cheats">Códigos</a></div>
+<button class="lang" id="lang">PT | EN</button>
+<a class="btn sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Get it on Google Play">Baixar grátis</a>
+</div></nav>
 
-    <section class="hero" style="margin-bottom:18px">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span data-pt="Vitrine Interativa · App Não Oficial" data-en="Interactive Showcase · Unofficial App">Vitrine Interativa · App Não Oficial</span>
-          </div>
-          <h1>Leonida<span>GPS</span></h1>
-          <p class="hero-sub"
-             data-pt="Teste o mapa interativo de Leonida e os códigos PS5/Xbox direto aqui no navegador. Baixe grátis na Google Play para liberar os 5.500+ pontos offline, rotas GPS e Estúdio 9:16."
-             data-en="Try the interactive Leonida map and PS5/Xbox cheat codes right in your browser. Download free on Google Play to unlock 5,500+ offline pins, GPS routes &amp; the 9:16 Share Studio.">
-            Teste o mapa interativo de Leonida e os códigos PS5/Xbox direto aqui no navegador. Baixe grátis na Google Play para liberar os 5.500+ pontos offline, rotas GPS e Estúdio 9:16.
-          </p>
-          <div class="pill-row">
-            <span class="pill" data-pt="Funciona offline" data-en="Works offline">Funciona offline</span>
-            <span class="pill">PS5 · Xbox · PC</span>
-            <span class="pill" data-pt="Sem login" data-en="No login">Sem login</span>
-            <span class="pill" data-pt="12 idiomas" data-en="12 languages">12 idiomas</span>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.7-9.7-9.7-9.7Zm11.1 8.3 2.9-2.9-11.2-6.3 8.3 9.2Zm0 2.8-8.3 9.2 11.2-6.3-2.9-2.9Zm4.2-4.2-2.7 2.8 2.7 2.8 2.4-1.4a1.6 1.6 0 0 0 0-2.8l-2.4-1.4Z"/></svg>
-              <span data-pt="Baixar grátis na Google Play" data-en="Get it free on Google Play">Baixar grátis na Google Play</span>
-            </a>
-            <a class="btn btn-secondary" href="#mapa" data-pt="Testar mapa agora" data-en="Try demo map">Testar mapa agora</a>
-          </div>
-        </div>
-        <div class="phone-stage">
-          <div class="phone-glow" aria-hidden="true"></div>
-          <div class="float-chip fc-1"><span class="dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></span><span data-pt="Rotas GPS · 1→9" data-en="GPS Routes · 1→9">Rotas GPS · 1→9</span></div>
-          <div class="phone-frame" data-lightbox="./assets/shot-route.webp" data-cap-pt="Rota GPS sequencial com boneco e marcadores numerados" data-cap-en="Sequential GPS route with pegman and numbered pins">
-            <img src="./assets/shot-route.webp" alt="LeonidaGPS — Rota GPS" />
-          </div>
-          <div class="float-chip fc-2"><span class="dot" style="background:var(--pink);box-shadow:0 0 8px var(--pink)"></span><span data-pt="Dia / Noite · Offline" data-en="Day / Night · Offline">Dia / Noite · Offline</span></div>
-        </div>
-      </div>
-    </section>
+<div class="wrap">
+<header class="hero">
+<div>
+<span class="tag">GTA VI · COMPANION</span>
+<h1 data-en="Every secret of Leonida, <span>in your pocket.</span>">Todos os segredos de Leonida, <span>no seu bolso.</span></h1>
+<p data-en="Offline day/night map, GPS routes, visual guides, a wiki with real photos and a Share Studio. Free on Google Play. Try everything below — right here.">Mapa offline Dia/Noite, rotas GPS, guias visuais, wiki com fotos reais e Estúdio de compartilhamento. Grátis na Google Play. Teste tudo aqui embaixo, direto no site.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="▶ Download on Google Play">▶ Baixar na Google Play</a>
+<a class="btn ghost" href="#mapa" style="margin-left:8px" data-en="Try the map">Testar o mapa</a>
+<div class="stats"><div><b>5.500+</b><span data-en="map points">pontos no mapa</span></div><div><b>268</b><span data-en="vehicles">veículos</span></div><div><b>99</b><span data-en="weapons">armas</span></div><div><b>28</b><span data-en="visual guides">guias visuais</span></div><div><b>12</b><span data-en="languages">idiomas</span></div></div>
+</div>
+<div class="phones"><img src="./assets/shot-map.webp" alt="Mapa"><img src="./assets/shot-route.webp" alt="Rota GPS"><img src="./assets/shot-safe.webp" alt="Cofre"></div>
+</header>
 
-    <section class="stats" aria-label="Números do app">
-      <div class="stat c-cyan"><strong>5.500+</strong><span data-pt="Marcadores offline" data-en="Offline markers">Marcadores offline</span></div>
-      <div class="stat c-pink"><strong>28</strong><span data-pt="Guias (150 páginas)" data-en="Guides (150 pages)">Guias (150 páginas)</span></div>
-      <div class="stat c-gold"><strong>268</strong><span data-pt="Veículos com status" data-en="Vehicles with stats">Veículos com status</span></div>
-      <div class="stat c-purple"><strong>96</strong><span data-pt="Códigos &amp; Troféus" data-en="Cheats &amp; Trophies">Códigos &amp; Troféus</span></div>
-    </section>
+<section id="mapa">
+<span class="tag" data-en="LIVE DEMO">DEMO AO VIVO</span>
+<h2 data-en="The real map. Drag, zoom, tap.">O mapa de verdade. Arraste, dê zoom, toque.</h2>
+<p class="sub" data-en="A tiny slice of the app: 14 of the 5,500+ points. Tap a pin, search, switch Day/Night and simulate a GPS route.">Uma fatia do app: 14 dos 5.500+ pontos. Toque num pino, busque, troque Dia/Noite e simule uma rota GPS.</p>
+<div class="stage" id="stage">
+<div class="world" id="world"><img id="mimg" src="./assets/map-day.webp" alt="Mapa de Leonida"><svg id="rsvg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg><div id="layer"></div><div class="peg" id="peg"><i></i><b></b></div></div>
+<div class="hud"><div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" placeholder="Buscar em Leonida..." autocomplete="off"></div>
+<div class="pills" id="pills"></div></div>
+<div class="dock"><button id="bRoute" title="Rota GPS"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 20.3 12 17l7.5 3.3z"/></svg></button><button id="bIn">+</button><button id="bOut">−</button><button id="bReset">◎</button></div>
+<div class="routecard" id="rcard"><div><b id="rt">Rota Demo (5) · #1 Apartamentos Bayside</b><small id="rs">Rota GPS simulada · toque nos pinos numerados</small></div></div>
+<div class="bottombar"><div class="chip" id="bDay">☀ Dia</div><a class="chip guide" href="#guias"><span>📖</span><span>Guia &amp; Wiki<small>História · Platina · Mistérios</small></span></a></div>
+<div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sx">✕</button><div class="cat" id="sc"></div><h3 id="st"></h3><div class="reg" id="sr"></div><img class="ph" id="sp" alt=""><p id="sd"></p><div id="scode"></div>
+<div class="row"><a class="btn sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Open in app (free)">Abrir no app (grátis)</a><a class="btn sm ghost" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Unlock 5,500+ points">Liberar 5.500+ pontos</a></div></div>
+</div>
+<p class="hint" data-en="Demo with 14 of the 5,500+ points. The full database, progress tracking, notes and offline mode live in the app.">Demonstração com 14 dos 5.500+ pontos. Banco completo, progresso, notas e modo offline estão no app.</p>
+</section>
 
-    <!-- INTERACTIVE MAP SHOWCASE -->
-    <section id="mapa">
-      <div class="sec-head">
-        <div>
-          <h2 data-pt="Teste o Mapa Interativo" data-en="Try the Interactive Map">Teste o Mapa Interativo</h2>
-          <p data-pt="Arraste, dê zoom e toque nos pontos reais. Amostra com 24 destaques de mais de 5.500 marcadores." data-en="Drag, zoom &amp; tap real pins. Curated sample of 24 highlights out of 5,500+ markers.">Arraste, dê zoom e toque nos pontos reais. Amostra com 24 destaques de mais de 5.500 marcadores.</p>
-        </div>
-      </div>
+<section id="guias">
+<div class="gwrap">
+<div>
+<span class="tag" data-en="VISUAL GUIDES">GUIAS VISUAIS</span>
+<h2 data-en="Guides that tell you what to do — and show you where.">Guias que dizem o que fazer e mostram onde.</h2>
+<p class="sub" data-en="28 swipeable guides with real photos, a summary on top, numbered steps and a one-tap jump to the exact spot on the map.">28 guias em carrossel com fotos reais, resumo no topo, passos numerados e botão que leva ao ponto exato no mapa.</p>
+<ul class="feat"><li data-en="Garages, money per chapter, safe codes, easter eggs">Garagens, dinheiro por capítulo, senhas de cofre, easter eggs</li><li data-en="Mark as done and track your 100%">Marque como concluído e acompanhe sua meta de 100%</li><li data-en="Share any guide as a story-ready image">Compartilhe qualquer guia como imagem pronta para stories</li><li data-en="12 languages, works offline">12 idiomas, funciona offline</li></ul>
+</div>
+<div class="gcard" id="gc">
+<div class="top"><div><small id="gk">22 GARAGENS + 5 CASAS</small><br><b>Todas as 22 Garagens de Leonida</b></div><span style="color:var(--cyan)">⤴</span></div>
+<div class="im" id="gi"><span id="gb"></span></div>
+<div class="body"><h4 id="gt"></h4><div class="res"><b>RESUMO</b><span id="gr"></span></div><div id="gs"></div></div>
+<div class="nav"><button id="gp">←</button><div><div class="dots" id="gd"></div><div id="gn" style="text-align:center;margin-top:4px"></div></div><button id="gx">→</button></div>
+</div></div>
+</section>
 
-      <div class="map-shell">
-        <div class="map-toolbar">
-          <div class="filter-row" id="mapFilters"></div>
-          <div class="map-controls">
-            <button type="button" class="ctrl-btn day-active" id="btnDay" title="Dia">☀</button>
-            <button type="button" class="ctrl-btn" id="btnNight" title="Noite">🌙</button>
-            <button type="button" class="ctrl-btn" id="btnZoomOut" aria-label="Zoom -">−</button>
-            <button type="button" class="ctrl-btn" id="btnZoomIn" aria-label="Zoom +">+</button>
-            <button type="button" class="ctrl-btn" id="btnReset" data-pt="Reset" data-en="Reset">Reset</button>
-          </div>
-        </div>
+<section id="wiki">
+<span class="tag">WIKI</span>
+<h2 data-en="Every vehicle and weapon, with real stats.">Todo veículo e arma, com dados reais.</h2>
+<p class="sub" data-en="268 vehicles with performance ratings and 99 weapons — photos, class, seats, registerable or not, and where to find them.">268 veículos com notas de desempenho e 99 armas: foto, classe, lugares, se é registrável e onde encontrar.</p>
+<div class="tabs seg"><button class="on" data-t="v">Veículos · 268</button><button data-t="w">Armas · 99</button></div>
+<div class="cards" id="cards"></div>
+<p class="hint" data-en="3 of 268 vehicles / 3 of 99 weapons shown." id="wh">3 de 268 veículos exibidos.</p>
+</section>
 
-        <div class="map-viewport" id="mapViewport">
-          <div class="map-lock-banner" id="lockBanner">
-            <div>
-              <strong id="lockTitle">Recurso exclusivo do app Android</strong>
-              <span id="lockDesc">Baixe grátis na Google Play para desbloquear rotas GPS, boneco e checklist 100%.</span>
-            </div>
-            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer" data-pt="Baixar grátis" data-en="Get free">Baixar grátis</a>
-          </div>
+<section id="estudio">
+<div class="sgrid">
+<div class="story" id="story"><div class="c"><img class="wm" src="./assets/gta-vi-wordmark.png" alt="GTA VI"><div class="big" id="pct">7%</div><div class="lab" data-en="OF THE GAME'S 100% GOAL">DA META DOS 100% DO JOGO</div><div class="tag2" id="tg">PS5 · SeuNome</div><div class="box"><div class="t"><span>PLATINA · 4/55</span><span style="color:var(--pink)">7%</span></div><div class="pb"><i></i></div><div class="t"><span><b>41</b>MARCADORES</span><span><b>4/55</b>TROFÉUS</span><span><b>CAP. 1</b>HISTÓRIA</span></div></div><div class="foot">LEONIDAGPS APP · Google Play</div></div></div>
+<div class="ctl">
+<span class="tag" data-en="SHARE STUDIO">ESTÚDIO DE COMPARTILHAMENTO</span>
+<h2 data-en="Make a story worth posting.">Crie um story que vale o post.</h2>
+<p class="sub" data-en="Pick your console, your gamertag and a GTA VI wallpaper. The app also exports transparent PNG stickers and lets you use your own photo.">Escolha seu console, sua gamertag e um wallpaper de GTA VI. No app você ainda exporta PNG transparente e usa sua própria foto.</p>
+<label data-en="CONSOLE">CONSOLE</label><div class="seg" id="cons"><button class="on">PS5</button><button>PS5 Pro</button><button>Xbox Series X</button><button>PC</button></div>
+<label>GAMERTAG / PSN ID</label><input id="gt2" value="SeuNome" maxlength="16">
+<label data-en="WALLPAPER">WALLPAPER</label><div class="wps" id="wps"><img class="on" src="./assets/wp-1.webp"><img src="./assets/wp-2.webp"><img src="./assets/wp-3.webp"></div>
+<div style="margin-top:20px"><a class="btn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Save in HD on the app">Salvar em HD no app</a></div>
+</div></div>
+</section>
 
-          <div class="map-stage" id="mapStage">
-            <img id="mapImg" src="./assets/map-day.webp" alt="Mapa de Leonida" draggable="false" />
-          </div>
+<section id="codigos">
+<span class="tag" data-en="CHEATS">CÓDIGOS</span>
+<h2 data-en="Cheats shown with your controller's buttons.">Códigos com os botões do seu controle.</h2>
+<p class="sub" data-en="Switch console and the whole app adapts — here is a taste.">Troque o console e o app inteiro se adapta. Uma amostra:</p>
+<div class="tabs seg" id="ctabs"><button class="on" data-c="ps">PlayStation</button><button data-c="xb">Xbox</button></div>
+<div class="cards" id="cheats"></div>
+</section>
 
-          <div class="pin-card" id="pinCard">
-            <div class="pin-card-head">
-              <div>
-                <span class="pin-kicker" id="pinKicker">CATEGORIA · REGIÃO</span>
-                <h3 id="pinTitle">Título</h3>
-              </div>
-              <button type="button" class="pin-close" id="pinClose" aria-label="Fechar">&times;</button>
-            </div>
-            <p id="pinDesc"></p>
-            <div class="pin-actions">
-              <a class="btn btn-secondary btn-sm" id="pinAppLink" href="./p.html" data-pt="Abrir no app" data-en="Open in app">Abrir no app</a>
-              <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer" data-pt="Ver 5.500+ no app" data-en="See 5,500+ in app">Ver 5.500+ no app</a>
-            </div>
-          </div>
-        </div>
+<section>
+<h2 data-en="Straight from the app" style="margin-bottom:16px">Direto do app</h2>
+<div class="gal"><img src="./assets/shot-map.webp"><img src="./assets/shot-route.webp"><img src="./assets/shot-guides.webp"><img src="./assets/shot-platinum.webp"><img src="./assets/shot-wiki.webp"><img src="./assets/shot-share.webp"><img src="./assets/shot-safe.webp"></div>
+<div class="cta"><h2 data-en="Ready to explore Leonida?">Pronto para explorar Leonida?</h2><p class="sub" style="margin:0 auto 20px" data-en="Free. Offline. In 12 languages. Everything you just tested — and 99.5% more.">Grátis. Offline. Em 12 idiomas. Tudo que você testou aqui, e 99,5% a mais.</p><a class="btn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="▶ Download on Google Play">▶ Baixar na Google Play</a></div>
+</section>
+</div>
+<footer><div class="wrap">LeonidaGPS é um app não oficial de fãs, não afiliado à Rockstar Games ou Take-Two. GTA é marca de seus respectivos donos.<br><a href="./privacy_policy.html">Política de Privacidade</a></div></footer>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
 
-        <div class="map-foot">
-          <span data-pt="Vitrine: 24 destaques de 5.500+ marcadores · Zoom até 60x, modo offline e rotas no app." data-en="Showcase: 24 highlights of 5,500+ pins · Up to 60x zoom, offline mode &amp; routes in the app.">Vitrine: 24 destaques de 5.500+ marcadores · Zoom até 60x, modo offline e rotas no app.</span>
-          <a href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:700;text-decoration:none" data-pt="Liberar mapa completo &rarr;" data-en="Unlock full map &rarr;">Liberar mapa completo &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE CHEAT CODES -->
-    <section id="codigos">
-      <div class="sec-head">
-        <div>
-          <h2 data-pt="Códigos de Trapaça (Amostra)" data-en="Cheat Codes (Preview)">Códigos de Trapaça (Amostra)</h2>
-          <p data-pt="Alterne entre PlayStation e Xbox para ver os comandos sincronizados." data-en="Switch between PlayStation and Xbox for synced button inputs.">Alterne entre PlayStation e Xbox para ver os comandos sincronizados.</p>
-        </div>
-        <div class="platform-switch">
-          <button type="button" id="cheatPs" class="active-ps">PlayStation</button>
-          <button type="button" id="cheatXb">Xbox</button>
-        </div>
-      </div>
-      <div class="cheats-grid" id="cheatsGrid"></div>
-    </section>
-
-    <!-- VEHICLE STATS TEASER -->
-    <section id="veiculos">
-      <div class="sec-head">
-        <div>
-          <h2 data-pt="Wiki de Veículos (Amostra)" data-en="Vehicle Wiki (Preview)">Wiki de Veículos (Amostra)</h2>
-          <p data-pt="Desempenho calibrado em todos os 268 veículos dentro do LeonidaGPS." data-en="Calibrated performance stats across all 268 vehicles inside LeonidaGPS.">Desempenho calibrado em todos os 268 veículos dentro do LeonidaGPS.</p>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer" data-pt="Ver todos os 268 no app &rarr;" data-en="See all 268 in app &rarr;">Ver todos os 268 no app &rarr;</a>
-      </div>
-      <div class="veh-grid" id="vehGrid"></div>
-    </section>
-
-    <!-- REAL SCREENSHOT GALLERY -->
-    <section id="capturas">
-      <div class="sec-head">
-        <div>
-          <h2 data-pt="Capturas reais do app" data-en="Real app screenshots">Capturas reais do app</h2>
-          <p data-pt="Toque em qualquer tela para ampliar." data-en="Tap any screenshot to zoom in.">Toque em qualquer tela para ampliar.</p>
-        </div>
-        <div class="scroll-btns">
-          <button class="icon-btn" id="galPrev" type="button" aria-label="Anterior">&larr;</button>
-          <button class="icon-btn" id="galNext" type="button" aria-label="Próximo">&rarr;</button>
-        </div>
-      </div>
-      <div class="gallery" id="gallery">
-        <article class="shot-card" data-lightbox="./assets/shot-map.webp" data-cap-pt="Mapa completo de Leonida offline" data-cap-en="Full offline Leonida map">
-          <div class="shot-frame"><img src="./assets/shot-map.webp" alt="Mapa completo" loading="lazy" /></div>
-          <h3 data-pt="Mapa Completo" data-en="Full Map">Mapa Completo</h3>
-          <p data-pt="5.500+ pontos organizados por região e categoria." data-en="5,500+ pins organized by region &amp; category.">5.500+ pontos organizados por região e categoria.</p>
-        </article>
-        <article class="shot-card" data-lightbox="./assets/shot-share.webp" data-cap-pt="Compartilhamento de marcador com 3 zooms" data-cap-en="3-zoom marker sharing card">
-          <div class="shot-frame"><img src="./assets/shot-share.webp" alt="Compartilhar ponto" loading="lazy" /></div>
-          <h3 data-pt="Compartilhar Ponto" data-en="Share Pin">Compartilhar Ponto</h3>
-          <p data-pt="3 níveis de zoom, miniatura e link direto." data-en="3 zoom levels, item preview &amp; direct link.">3 níveis de zoom, miniatura e link direto.</p>
-        </article>
-        <article class="shot-card" data-lightbox="./assets/shot-safe.webp" data-cap-pt="Operações, cofres com senha e saques" data-cap-en="Operations, safe codes &amp; loot">
-          <div class="shot-frame"><img src="./assets/shot-safe.webp" alt="Senhas de cofre" loading="lazy" /></div>
-          <h3 data-pt="Cofres &amp; Saques" data-en="Safes &amp; Loot">Cofres &amp; Saques</h3>
-          <p data-pt="Senhas copiáveis e lista de itens raros no local." data-en="Copyable safe codes &amp; rare loot checklists.">Senhas copiáveis e lista de itens raros no local.</p>
-        </article>
-        <article class="shot-card" data-lightbox="./assets/shot-guides.webp" data-cap-pt="28 guias visuais com fotos reais" data-cap-en="28 visual guides with real photos">
-          <div class="shot-frame"><img src="./assets/shot-guides.webp" alt="Guias visuais" loading="lazy" /></div>
-          <h3 data-pt="28 Guias Visuais" data-en="28 Visual Guides">28 Guias Visuais</h3>
-          <p data-pt="150 páginas sobre dinheiro, garagens e segredos." data-en="150 pages on money, garages &amp; secrets.">150 páginas sobre dinheiro, garagens e segredos.</p>
-        </article>
-        <article class="shot-card" data-lightbox="./assets/shot-platinum.webp" data-cap-pt="Platina PS5, 1.000G Xbox e PC" data-cap-en="PS5 Platinum, Xbox 1,000G &amp; PC">
-          <div class="shot-frame"><img src="./assets/shot-platinum.webp" alt="Guia de Platina" loading="lazy" /></div>
-          <h3 data-pt="Platina &amp; 1.000G" data-en="Platinum &amp; 1,000G">Platina &amp; 1.000G</h3>
-          <p data-pt="Ícones reais de troféus PS5, Xbox e modo PC." data-en="Real PS5 trophy icons, Xbox &amp; PC mode.">Ícones reais de troféus PS5, Xbox e modo PC.</p>
-        </article>
-        <article class="shot-card" data-lightbox="./assets/shot-wiki.webp" data-cap-pt="Wiki offline: armas, 268 veículos e fauna" data-cap-en="Offline Wiki: weapons, 268 vehicles &amp; wildlife">
-          <div class="shot-frame"><img src="./assets/shot-wiki.webp" alt="Wiki completa" loading="lazy" /></div>
-          <h3 data-pt="Wiki Offline" data-en="Offline Wiki">Wiki Offline</h3>
-          <p data-pt="99 armas, 268 veículos, 243 animais e 76 trajes." data-en="99 weapons, 268 vehicles, 243 wildlife &amp; 76 outfits.">99 armas, 268 veículos, 243 animais e 76 trajes.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="cta-banner">
-      <div>
-        <h2 data-pt="Gostou da vitrine? Leve tudo no bolso!" data-en="Liked the preview? Take it all offline!">Gostou da vitrine? Leve tudo no bolso!</h2>
-        <p data-pt="5.500+ marcadores, rotas GPS, Estúdio 9:16, Wiki completa e zero login obrigatório." data-en="5,500+ markers, GPS routes, 9:16 Share Studio, full Wiki &amp; zero login required.">5.500+ marcadores, rotas GPS, Estúdio 9:16, Wiki completa e zero login obrigatório.</p>
-      </div>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.7-9.7-9.7-9.7Zm11.1 8.3 2.9-2.9-11.2-6.3 8.3 9.2Zm0 2.8-8.3 9.2 11.2-6.3-2.9-2.9Zm4.2-4.2-2.7 2.8 2.7 2.8 2.4-1.4a1.6 1.6 0 0 0 0-2.8l-2.4-1.4Z"/></svg>
-        <span data-pt="Baixar na Google Play" data-en="Get it on Google Play">Baixar na Google Play</span>
-      </a>
-    </section>
-
-    <footer>
-      <div class="footer-links">
-        <a href="./privacy_policy.html" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</a>
-        <span class="sep">·</span>
-        <a href="mailto:support.leonidamap@gmail.com">support.leonidamap@gmail.com</a>
-      </div>
-      <div class="disclaimer"
-           data-pt="LeonidaGPS é um aplicativo companheiro independente e não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pela Rockstar Games ou Take-Two Interactive. Todas as marcas pertencem aos seus respectivos proprietários."
-           data-en="LeonidaGPS is an independent, unofficial fan-made companion app. It is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. All trademarks belong to their respective owners.">
-        LeonidaGPS é um aplicativo companheiro independente e não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pela Rockstar Games ou Take-Two Interactive. Todas as marcas pertencem aos seus respectivos proprietários.
-      </div>
-    </footer>
-  </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar imagem">
-    <button class="lb-close" id="lbClose" type="button" aria-label="Fechar">&times;</button>
-    <div class="lightbox-inner">
-      <img id="lbImg" src="" alt="" />
-      <div class="lightbox-cap" id="lbCap"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var STORE_URL = "https://play.google.com/store/apps/details?id=br.com.goes.leonidamap";
-      var CAT_META = {
-        garages:   { color: "#34d399", pt: "Garagens", en: "Garages" },
-        vehicles:  { color: "#ff7a45", pt: "Veículos", en: "Vehicles" },
-        weapons:   { color: "#ff2e93", pt: "Armas",    en: "Weapons" },
-        safes:     { color: "#ffc744", pt: "Cofres",   en: "Safes" },
-        mysteries: { color: "#c084fc", pt: "Mistérios", en: "Mysteries" },
-        missions:  { color: "#00e5ff", pt: "Missões",  en: "Missions" }
-      };
-
-      var DEMO_MARKERS = [
-        { id: "safehouse_bayside_apts", cat: "garages", titlePt: "Apartamentos Bayside (Unid. 201)", titleEn: "Bayside Apartments (Unit 201)", region: "Vice City", x: 0.6318, y: 0.4835, descPt: "Casa segura do Cap. 3 em Bayside. Resolva o notebook da Vanessa para liberar garagem grátis e carro único!", descEn: "Ch. 3 safehouse in Bayside. Unlock Vanessa's laptop to claim a free garage & unique car!" },
-        { id: "garage_alift_secret", cat: "garages", titlePt: "Garagem Secreta de Alift", titleEn: "Alift Secret Garage", region: "Mount Kalaga", x: 0.5112, y: 0.2019, descPt: "Garagem secreta sem teclado numérico na margem norte de Moreau. Vá sozinho e apague a fogueira.", descEn: "Hidden keypad-less garage on the north shore of Moreau. Approach solo." },
-        { id: "m2996", cat: "garages", titlePt: "Garagem Del Rio Boulevard", titleEn: "Del Rio Boulevard Garage", region: "Vice City", x: 0.6060, y: 0.4854, descPt: "Garagem trancada em La Perle que guarda o carro rosa secreto da Vanessa.", descEn: "Keypad-locked garage in La Perle hiding Vanessa's secret pink car." },
-        { id: "m2985", cat: "garages", titlePt: "Garagem McClane", titleEn: "McClane Garage", region: "Grassrivers", x: 0.5502, y: 0.6811, descPt: "Garagem grátis pós-história em Hamlet (Grassrivers) com o '70 Ganado.", descEn: "Free post-story garage in Hamlet (Grassrivers) with the '70 Ganado." },
-        { id: "m1585", cat: "vehicles", titlePt: "Bloodbath Phoenix", titleEn: "Bloodbath Phoenix", region: "Vice City", x: 0.5879, y: 0.5962, descPt: "Na área de manutenção da Slator Towing Inc, ao lado do guincho de motor.", descEn: "In the service bay at Slator Towing Inc, next to the engine hoist." },
-        { id: "m1598", cat: "vehicles", titlePt: "Charred Toros", titleEn: "Charred Toros", region: "Vice City", x: 0.6145, y: 0.4721, descPt: "Estacionado no pátio cercado do ponto de drogas de La Perle.", descEn: "Parked inside the fenced yard at the La Perle Trap House." },
-        { id: "m1200", cat: "vehicles", titlePt: "DriveShaft Gauntlet", titleEn: "DriveShaft Gauntlet", region: "Mount Kalaga", x: 0.4266, y: 0.2578, descPt: "Variante especial rara encontrada em Mount Kalaga. Veja requisitos no app.", descEn: "Rare standout variant found in Mount Kalaga. Check lock tips in the app." },
-        { id: "m1201", cat: "vehicles", titlePt: "Revenant Gauntlet", titleEn: "Revenant Gauntlet", region: "Ambrosia", x: 0.4919, y: 0.3682, descPt: "Variante especial rara em Ambrosia. Localização exata em 60x no app.", descEn: "Rare standout variant in Ambrosia. Exact 60x street pin in the app." },
-        { id: "uw_assassin_nipper", cat: "weapons", titlePt: "Assassin Nipper .38", titleEn: "Assassin Nipper .38", region: "Leonida Keys", x: 0.4199, y: 0.8151, descPt: "Pistola compacta única com silenciador dentro de um barco encalhado.", descEn: "Unique pre-suppressed compact pistol inside a beached spy boat." },
-        { id: "uw_turnt_nipper", cat: "weapons", titlePt: "Turnt Nipper .38", titleEn: "Turnt Nipper .38", region: "Grassrivers", x: 0.3472, y: 0.5688, descPt: "Variante única presa em um parapente caído nos galhos ao norte de Bobcat.", descEn: "Unique variant found in a crashed paraglider tangled in trees." },
-        { id: "uw_deadringer_1922", cat: "weapons", titlePt: "Deadringer 1922", titleEn: "Deadringer 1922", region: "Mount Kalaga", x: 0.5688, y: 0.2165, descPt: "Pistola pesada Duke 1922 única dentro de um trailer solitário com luz acesa.", descEn: "Unique Duke 1922 heavy pistol inside a lone lit mobile home." },
-        { id: "uw_russos_1922", cat: "weapons", titlePt: "Russo's 1922", titleEn: "Russo's 1922", region: "Ambrosia", x: 0.6513, y: 0.3263, descPt: "Variante presidencial escondida no Bunker de Sharktooth Island.", descEn: "Presidential variant hidden inside Sharktooth Island bunker." },
-        { id: "m4770", cat: "safes", titlePt: "Motel La Cascara", titleEn: "La Cascara Motel", region: "Port Gellhorn", x: 0.3665, y: 0.3806, descPt: "Operação ilegal da Kolt & Associates em Port Gellhorn. Veja senha e loot no app!", descEn: "Kolt & Associates operation in Port Gellhorn. Safe code & loot inside the app!" },
-        { id: "m2594", cat: "safes", titlePt: "Cofre — Transportadora Saber", titleEn: "Safe — Saber Shipping Yard", region: "Vice City", x: 0.5874, y: 0.5344, descPt: "Cofre com senha fixa na operação dos Irmãos Guardia em Little Cuba.", descEn: "Fixed-code safe inside the Guardia Brothers operation in Little Cuba." },
-        { id: "m2597", cat: "safes", titlePt: "Cofre — Laboratório Farm Fix", titleEn: "Safe — Farm Fix Lab", region: "Ambrosia", x: 0.5980, y: 0.3896, descPt: "Cofre com senha fixa na operação da Final Chapter MC em Ambrosia.", descEn: "Fixed-code safe inside the Final Chapter MC operation in Ambrosia." },
-        { id: "m2600", cat: "safes", titlePt: "Cofre — Trailers Sunrise", titleEn: "Safe — Sunrise RV Park", region: "Grassrivers", x: 0.5044, y: 0.7274, descPt: "Cofre com senha fixa na operação dos Kingfishers em Grassrivers.", descEn: "Fixed-code safe inside the Kingfishers operation in Grassrivers." },
-        { id: "m3675", cat: "mysteries", titlePt: "Venda de garagem — Orchard Ave", titleEn: "Orchard Avenue Yard Sale", region: "Port Gellhorn", x: 0.3806, y: 0.4213, descPt: "Evento diurno em uma casa azul no sul de Port Gellhorn a partir do Cap. 2.", descEn: "Daytime event at a blue house in south Port Gellhorn from Ch. 2 onward." },
-        { id: "m3676", cat: "mysteries", titlePt: "Hotel Marbelle", titleEn: "Marbelle Hotel", region: "Vice City", x: 0.6193, y: 0.5147, descPt: "Easter egg de terror em referência a Silent Hill no sul de Crosstown.", descEn: "Horror Easter egg paying tribute to Silent Hill in southern Crosstown." },
-        { id: "m3677", cat: "mysteries", titlePt: "Complexo do Freddie", titleEn: "Freddie’s Compound", region: "Ambrosia", x: 0.5430, y: 0.3199, descPt: "Complexo subterrâneo fortificado na margem norte do Lake Leonida.", descEn: "Fortified doomsday prepper compound on the north shore of Lake Leonida." },
-        { id: "m3681", cat: "mysteries", titlePt: "Praia do SOS", titleEn: "SOS Beach", region: "Grassrivers", x: 0.3501, y: 0.7007, descPt: "Ilhota isolada em Leonida Bay com um enorme \"SOS\" escrito na areia.", descEn: "Secluded islet in Leonida Bay with a giant \"SOS\" etched into the sand." },
-        { id: "mission_c1_prologo", cat: "missions", titlePt: "Prólogo", titleEn: "Prologue", region: "Grassrivers", x: 0.5260, y: 0.6498, descPt: "Na Penitenciária Estadual de Leonida, Lucia revive o assalto inicial.", descEn: "Inside Leonida State Penitentiary, Lucia flashes back to the botched heist." },
-        { id: "mission_c1_pescaria", cat: "missions", titlePt: "Tá nervoso? Vai pescar", titleEn: "Gone Fishing", region: "Leonida Keys", x: 0.5300, y: 0.7539, descPt: "Jason e Cal saem de barco atrás da carga de Donnie na baía.", descEn: "Jason and Cal boat out to recover Donnie's drop in the bay." },
-        { id: "mission_c1_hora_da_alta", cat: "missions", titlePt: "Hora da alta", titleEn: "Discharge Time", region: "Vice City", x: 0.6025, y: 0.5038, descPt: "Com Jason ferido, Lucia improvisa uma fuga dramática de ambulância.", descEn: "With Jason wounded, Lucia pulls off a desperate ambulance escape." },
-        { id: "mission_c2_o_que_tem_na_bolsa", cat: "missions", titlePt: "O que tem na bolsa?", titleEn: "What's in the Bag?", region: "Port Gellhorn", x: 0.4285, y: 0.3986, descPt: "No quarto 6 do Starlet Motel, Lucia abre a mochila da fuga.", descEn: "In Room 6 of the Starlet Motel, Lucia inspects the escape bag." }
-      ];
-
-      var DEMO_CHEATS = [
-        { titlePt: "US$ 250.000 em dinheiro", titleEn: "$250,000 Cash", effectPt: "Adiciona US$ 250.000 imediatamente.", effectEn: "Instantly adds $250,000.", ps5Pt: "Celular (↑) → L1+R1 → ↑ → ↓ ← ↑ ← ↓ →", ps5En: "Phone (↑) → L1+R1 → ↑ → ↓ ← ↑ ← ↓ →", xboxPt: "Celular (↑) → LB+RB → ↑ → ↓ ← ↑ ← ↓ →", xboxEn: "Phone (↑) → LB+RB → ↑ → ↓ ← ↑ ← ↓ →" },
-        { titlePt: "Colete à prova de balas", titleEn: "Body Armor", effectPt: "Equipa colete completo.", effectEn: "Equips full body armor.", ps5Pt: "Celular (↑) → L1+R1 → ↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓", ps5En: "Phone (↑) → L1+R1 → ↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓", xboxPt: "Celular (↑) → LB+RB → ↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓", xboxEn: "Phone (↑) → LB+RB → ↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓" },
-        { titlePt: "Paraquedas", titleEn: "Parachute", effectPt: "Adiciona um paraquedas pronto.", effectEn: "Equips a parachute.", ps5Pt: "Celular (↑) → L1+R1 → → ↑ ← ↑ → ↑ ← ↑ →", ps5En: "Phone (↑) → L1+R1 → → ↑ ← ↑ → ↑ ← ↑ →", xboxPt: "Celular (↑) → LB+RB → → ↑ ← ↑ → ↑ ← ↑ →", xboxEn: "Phone (↑) → LB+RB → → ↑ ← ↑ → ↑ ← ↑ →" },
-        { titlePt: "Reparar veículos", titleEn: "Repair Vehicle", effectPt: "Conserta o veículo atual.", effectEn: "Repairs current vehicle.", ps5Pt: "Celular (↑) → L1+R1 → → ↓ ↓ → ↓ → → ↓", ps5En: "Phone (↑) → L1+R1 → → ↓ ↓ → ↓ → → ↓", xboxPt: "Celular (↑) → LB+RB → → ↓ ↓ → ↓ → → ↓", xboxEn: "Phone (↑) → LB+RB → → ↓ ↓ → ↓ → → ↓" },
-        { titlePt: "Nitro ilimitado", titleEn: "Unlimited Nitro", effectPt: "Turbo/nitro infinito.", effectEn: "Unlimited nitro boost.", ps5Pt: "Celular (↑) → L1+R1 → → ↓ ↓ → ↓ → → ←", ps5En: "Phone (↑) → L1+R1 → → ↓ ↓ → ↓ → → ←", xboxPt: "Celular (↑) → LB+RB → → ↓ ↓ → ↓ → → ←", xboxEn: "Phone (↑) → LB+RB → → ↓ ↓ → ↓ → → ←" },
-        { titlePt: "Sem danos por queda", titleEn: "No Fall Damage", effectPt: "Remove dano de queda.", effectEn: "Removes fall damage.", ps5Pt: "Celular (↑) → L1+R1 → ↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓", ps5En: "Phone (↑) → L1+R1 → ↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓", xboxPt: "Celular (↑) → LB+RB → ↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓", xboxEn: "Phone (↑) → LB+RB → ↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓" },
-        { titlePt: "Munição infinita", titleEn: "Infinite Ammo", effectPt: "Atire sem gastar reserva.", effectEn: "Never run out of ammo.", ps5Pt: "Celular (↑) → L1+R1 → ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓", ps5En: "Phone (↑) → L1+R1 → ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓", xboxPt: "Celular (↑) → LB+RB → ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓", xboxEn: "Phone (↑) → LB+RB → ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓" },
-        { titlePt: "Aumentar procurado", titleEn: "Raise Wanted Level", effectPt: "Sobe estrelas de polícia.", effectEn: "Increases wanted stars.", ps5Pt: "Celular (↑) → L1+R1 → ← ↓ → ↓ ↑ → ↑", ps5En: "Phone (↑) → L1+R1 → ← ↓ → ↓ ↑ → ↑", xboxPt: "Celular (↑) → LB+RB → ← ↓ → ↓ ↑ → ↑", xboxEn: "Phone (↑) → LB+RB → ← ↓ → ↓ ↑ → ↑" }
-      ];
-
-      var DEMO_VEHICLES = [
-        { name: "Truffade Thrax", basis: "Bugatti Divo / Italdesign Zerouno", classPt: "Super", classEn: "Super", stats: { speed: 8.7, acceleration: 8.6, asphaltHandling: 7.5, offroadHandling: 3.8, strength: 3.0 } },
-        { name: "Pegassi Toros", basis: "Lamborghini Urus", classPt: "SUV", classEn: "SUVs", stats: { speed: 7.3, acceleration: 7.3, asphaltHandling: 6.2, offroadHandling: 6.3, strength: 4.8 } },
-        { name: "Canis Kamacho", basis: "Jeep Crew Chief 715", classPt: "Off-Road", classEn: "Off-Road", stats: { speed: 5.2, acceleration: 5.4, asphaltHandling: 4.3, offroadHandling: 8.5, strength: 6.5 } }
-      ];
-
-      var curLang = "pt";
-      var activeCat = "all";
-      var cheatPlatform = "ps";
-      var selectedPinId = null;
-
-      // Map pan & zoom state
-      var vp = document.getElementById("mapViewport");
-      var stage = document.getElementById("mapStage");
-      var mapImg = document.getElementById("mapImg");
-      var mapFilters = document.getElementById("mapFilters");
-      var pinCard = document.getElementById("pinCard");
-      var lockBanner = document.getElementById("lockBanner");
-      var BASE_SIZE = 720;
-      var scale = 1.0, tx = 0, ty = 0;
-
-      stage.style.width = BASE_SIZE + "px";
-      stage.style.height = BASE_SIZE + "px";
-
-      function resetView() {
-        var vw = vp.clientWidth || 640;
-        var vh = vp.clientHeight || 520;
-        scale = Math.max(vw / BASE_SIZE, vh / BASE_SIZE) * 1.18;
-        scale = Math.max(0.85, Math.min(2.0, scale));
-        tx = vw / 2 - BASE_SIZE * 0.52 * scale;
-        ty = vh / 2 - BASE_SIZE * 0.50 * scale;
-        applyTransform();
-      }
-      function clampPan() {
-        var vw = vp.clientWidth || 640;
-        var vh = vp.clientHeight || 520;
-        var w = BASE_SIZE * scale, h = BASE_SIZE * scale;
-        tx = Math.min(vw * 0.35, Math.max(vw * 0.65 - w, tx));
-        ty = Math.min(vh * 0.35, Math.max(vh * 0.65 - h, ty));
-      }
-      function applyTransform() {
-        clampPan();
-        stage.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
-        stage.style.setProperty("--inv-scale", scale.toFixed(3));
-      }
-      function zoomBy(factor, cx, cy) {
-        var vw = vp.clientWidth, vh = vp.clientHeight;
-        cx = cx !== undefined ? cx : vw / 2;
-        cy = cy !== undefined ? cy : vh / 2;
-        var next = Math.max(0.75, Math.min(3.4, scale * factor));
-        var ratio = next / scale;
-        tx = cx - (cx - tx) * ratio;
-        ty = cy - (cy - ty) * ratio;
-        scale = next;
-        applyTransform();
-      }
-
-      var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
-      vp.addEventListener("pointerdown", function (e) {
-        if (e.target.closest(".map-pin,.pin-card,.map-lock-banner")) return;
-        dragging = true;
-        sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
-        vp.classList.add("dragging");
-        vp.setPointerCapture(e.pointerId);
-      });
-      vp.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        tx = stx + (e.clientX - sx);
-        ty = sty + (e.clientY - sy);
-        applyTransform();
-      });
-      vp.addEventListener("pointerup", function () { dragging = false; vp.classList.remove("dragging"); });
-      vp.addEventListener("pointercancel", function () { dragging = false; vp.classList.remove("dragging"); });
-      vp.addEventListener("wheel", function (e) {
-        e.preventDefault();
-        var rect = vp.getBoundingClientRect();
-        zoomBy(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - rect.left, e.clientY - rect.top);
-      }, { passive: false });
-
-      document.getElementById("btnZoomIn").addEventListener("click", function () { zoomBy(1.3); });
-      document.getElementById("btnZoomOut").addEventListener("click", function () { zoomBy(1 / 1.3); });
-      document.getElementById("btnReset").addEventListener("click", resetView);
-      document.getElementById("btnDay").addEventListener("click", function () {
-        mapImg.src = "./assets/map-day.webp";
-        vp.classList.remove("night");
-        this.classList.add("day-active");
-        document.getElementById("btnNight").classList.remove("night-active");
-      });
-      document.getElementById("btnNight").addEventListener("click", function () {
-        mapImg.src = "./assets/map-night.webp";
-        vp.classList.add("night");
-        this.classList.add("night-active");
-        document.getElementById("btnDay").classList.remove("day-active");
-      });
-
-      function renderFilters() {
-        var isEn = curLang === "en";
-        var html = '<button type="button" class="chip' + (activeCat === "all" ? " active" : "") + '" data-cat="all">' + (isEn ? "All (24)" : "Todos (24)") + "</button>";
-        Object.keys(CAT_META).forEach(function (k) {
-          var m = CAT_META[k];
-          html += '<button type="button" class="chip' + (activeCat === k ? " active" : "") + '" data-cat="' + k + '"><span class="cdot" style="background:' + m.color + '"></span>' + (isEn ? m.en : m.pt) + "</button>";
-        });
-        html += '<button type="button" class="chip locked" data-lock="routes">🔒 ' + (isEn ? "GPS Routes" : "Rotas GPS") + "</button>";
-        html += '<button type="button" class="chip locked" data-lock="100">🔒 ' + (isEn ? "100% Tracker" : "Meta 100%") + "</button>";
-        mapFilters.innerHTML = html;
-
-        mapFilters.querySelectorAll("[data-cat]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            activeCat = btn.getAttribute("data-cat");
-            lockBanner.classList.remove("open");
-            renderFilters();
-            renderPins();
-          });
-        });
-        mapFilters.querySelectorAll("[data-lock]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var kind = btn.getAttribute("data-lock");
-            document.getElementById("lockTitle").textContent = kind === "routes"
-              ? (isEn ? "GPS Pegman & Sequential Routes" : "Boneco GPS & Rotas Sequenciais")
-              : (isEn ? "Full 100% Checklist & 5,500+ Pins" : "Checklist 100% & 5.500+ Marcadores");
-            document.getElementById("lockDesc").textContent = isEn
-              ? "Exclusive to the free LeonidaGPS Android app (works 100% offline)."
-              : "Exclusivo do app gratuito LeonidaGPS para Android (100% offline).";
-            lockBanner.classList.add("open");
-          });
-        });
-      }
-
-      function renderPins() {
-        stage.querySelectorAll(".map-pin").forEach(function (el) { el.remove(); });
-        DEMO_MARKERS.forEach(function (m) {
-          if (activeCat !== "all" && m.cat !== activeCat) return;
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "map-pin" + (selectedPinId === m.id ? " selected" : "");
-          btn.style.left = (m.x * 100) + "%";
-          btn.style.top = (m.y * 100) + "%";
-          btn.style.setProperty("--pc", CAT_META[m.cat].color);
-          btn.title = curLang === "en" ? m.titleEn : m.titlePt;
-          btn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            selectMarker(m);
-          });
-          stage.appendChild(btn);
-        });
-      }
-
-      function selectMarker(m) {
-        selectedPinId = m.id;
-        var isEn = curLang === "en";
-        var cm = CAT_META[m.cat];
-        document.getElementById("pinKicker").textContent = (isEn ? cm.en : cm.pt).toUpperCase() + " · " + m.region.toUpperCase();
-        document.getElementById("pinKicker").style.color = cm.color;
-        document.getElementById("pinTitle").textContent = isEn ? m.titleEn : m.titlePt;
-        document.getElementById("pinDesc").textContent = isEn ? m.descEn : m.descPt;
-        document.getElementById("pinAppLink").href = "./p.html?id=" + encodeURIComponent(m.id);
-        pinCard.classList.add("open");
-        lockBanner.classList.remove("open");
-        renderPins();
-      }
-      document.getElementById("pinClose").addEventListener("click", function () {
-        selectedPinId = null;
-        pinCard.classList.remove("open");
-        renderPins();
-      });
-
-      function renderCheats() {
-        var isEn = curLang === "en";
-        var isPs = cheatPlatform === "ps";
-        var grid = document.getElementById("cheatsGrid");
-        var html = "";
-        DEMO_CHEATS.forEach(function (c) {
-          var code = isPs ? (isEn ? c.ps5En : c.ps5Pt) : (isEn ? c.xboxEn : c.xboxPt);
-          html += '<article class="cheat-card">'
-            + "<h3>" + (isEn ? c.titleEn : c.titlePt) + "</h3>"
-            + "<p>" + (isEn ? c.effectEn : c.effectPt) + "</p>"
-            + '<div class="code-box">' + code + "</div>"
-            + "</article>";
-        });
-        html += '<article class="cheat-card locked-card">'
-          + "<strong>+88 " + (isEn ? "Codes &amp; Combat" : "Códigos &amp; Combate") + "</strong>"
-          + "<p>" + (isEn ? "96 codes &amp; tricks synced with PS5, Xbox &amp; PC inside the app." : "96 códigos e truques sincronizados com PS5, Xbox e PC no app.") + "</p>"
-          + '<a class="btn btn-primary btn-sm" href="' + STORE_URL + '" target="_blank" rel="noopener noreferrer">' + (isEn ? "Unlock in app" : "Liberar no app") + "</a>"
-          + "</article>";
-        grid.innerHTML = html;
-      }
-
-      document.getElementById("cheatPs").addEventListener("click", function () {
-        cheatPlatform = "ps";
-        this.className = "active-ps";
-        document.getElementById("cheatXb").className = "";
-        renderCheats();
-      });
-      document.getElementById("cheatXb").addEventListener("click", function () {
-        cheatPlatform = "xb";
-        this.className = "active-xb";
-        document.getElementById("cheatPs").className = "";
-        renderCheats();
-      });
-
-      function renderVehicles() {
-        var isEn = curLang === "en";
-        var rows = [
-          ["speed", isEn ? "Speed" : "Velocidade", "#ff2e93"],
-          ["acceleration", isEn ? "Acceleration" : "Aceleração", "#ffc744"],
-          ["asphaltHandling", isEn ? "Asphalt" : "Asfalto", "#00e5ff"],
-          ["offroadHandling", "Off-Road", "#34d399"],
-          ["strength", isEn ? "Strength" : "Resistência", "#c084fc"]
-        ];
-        var html = "";
-        DEMO_VEHICLES.forEach(function (v) {
-          html += '<article class="veh-card"><div class="veh-top"><div><h3>' + v.name + "</h3><span>" + v.basis + '</span></div><span class="veh-tag">' + (isEn ? v.classEn : v.classPt) + "</span></div>";
-          rows.forEach(function (r) {
-            var val = v.stats[r[0]];
-            html += '<div class="bar-row"><div class="bar-label"><span>' + r[1] + "</span><strong>" + val.toFixed(1) + '</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + (val * 10) + "%;background:" + r[2] + '"></div></div></div>';
-          });
-          html += "</article>";
-        });
-        document.getElementById("vehGrid").innerHTML = html;
-      }
-
-      var btnPt = document.getElementById("btnPt");
-      var btnEn = document.getElementById("btnEn");
-      function applyLang(lang) {
-        curLang = lang === "en" ? "en" : "pt";
-        var isEn = curLang === "en";
-        document.documentElement.lang = isEn ? "en" : "pt-BR";
-        document.title = isEn
-          ? "LeonidaGPS — Offline Map, GPS Routes & Guide for GTA 6"
-          : "LeonidaGPS — Mapa Offline, Rotas GPS & Guia para GTA 6";
-        btnPt.classList.toggle("active", !isEn);
-        btnEn.classList.toggle("active", isEn);
-        document.querySelectorAll("[data-pt][data-en]").forEach(function (el) {
-          el.textContent = isEn ? el.getAttribute("data-en") : el.getAttribute("data-pt");
-        });
-        renderFilters();
-        renderPins();
-        renderCheats();
-        renderVehicles();
-        if (selectedPinId) {
-          var found = DEMO_MARKERS.find(function (x) { return x.id === selectedPinId; });
-          if (found) selectMarker(found);
-        }
-      }
-      btnPt.addEventListener("click", function () { applyLang("pt"); });
-      btnEn.addEventListener("click", function () { applyLang("en"); });
-      var navLang = (navigator.language || "pt").toLowerCase();
-      applyLang(navLang.startsWith("pt") ? "pt" : "en");
-      resetView();
-      window.addEventListener("resize", function () { applyTransform(); });
-
-      // Gallery & lightbox
-      var gal = document.getElementById("gallery");
-      document.getElementById("galPrev").addEventListener("click", function () { gal.scrollBy({ left: -270, behavior: "smooth" }); });
-      document.getElementById("galNext").addEventListener("click", function () { gal.scrollBy({ left: 270, behavior: "smooth" }); });
-
-      var lb = document.getElementById("lightbox");
-      var lbImg = document.getElementById("lbImg");
-      var lbCap = document.getElementById("lbCap");
-      document.querySelectorAll("[data-lightbox]").forEach(function (el) {
-        el.addEventListener("click", function () {
-          lbImg.src = el.getAttribute("data-lightbox");
-          lbCap.textContent = el.getAttribute(curLang === "en" ? "data-cap-en" : "data-cap-pt") || "";
-          lb.classList.add("open");
-        });
-      });
-      function closeLb() { lb.classList.remove("open"); }
-      document.getElementById("lbClose").addEventListener("click", closeLb);
-      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
-    })();
-  </script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I={garage:'<path d="M12 3 2 9v12h3v-9h14v9h3V9z"/>',car:'<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v5h-2v-2H5v2H3v-5a2 2 0 0 1 2-2zm2.2 0h9.6l-1-3H8.2zM7 13.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm10 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',safe:'<path d="M4 4h16v16H4zm2 2v12h12V6zm6 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>',home:'<path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/>',star:'<path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z"/>',card:'<path d="M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>',op:'<path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6z"/>'};
+const CATS={all:'Todos',veh:'Veículos',gar:'Garagens',saf:'Cofres',col:'Colecionáveis',op:'Operações',lock:'🔒 Meta 100%'};
+const P=[
+{id:'a',c:'gar',ic:'garage',col:'#22c55e',x:.6318,y:.4835,t:'Apartamentos Bayside (Unid. 201)',cat:'Casas Seguras',r:'Vice City',d:'Casa segura do Capítulo 3. Colete as 2 revistas do apartamento e resolva o notebook da Vanessa (Muffins → Queen → 15) para liberar a senha da garagem dela.',ph:'guide-vanessa'},
+{id:'b',c:'gar',ic:'garage',col:'#3b82f6',x:.60603,y:.48542,t:'Garagem Del Rio Boulevard (Vanessa)',cat:'Garagens',r:'Vice City',d:'A porta só aceita a senha 92665 depois que você destrava o laptop da Vanessa. Dentro: o Pfister Vanessa\'s Growler, carro único.',ph:'guide-vanessa',code:'92665'},
+{id:'c',c:'col',ic:'card',col:'#f43f5e',x:.61829,y:.49156,t:'Realeza Urbana (Jack of Hearts)',cat:'Colecionáveis: Cartas',r:'Vice City',d:'Carta colecionável escondida no clube Jack of Hearts. Entra na sua meta de 100%.'},
+{id:'d',c:'veh',ic:'car',col:'#a855f7',x:.61446,y:.4721,t:'Charred Toros',cat:'Veículo Especial',r:'Vice City',d:'Variante única e carbonizada do Pegassi Toros, estacionada em Vice City.',ph:'pin-toros'},
+{id:'e',c:'veh',ic:'car',col:'#a855f7',x:.58793,y:.59625,t:'Bloodbath Phoenix',cat:'Veículo Especial',r:'Vice City',d:'Veículo especial raro. Aparece na lista de destaques do app com foto e local exato.',ph:'pin-phoenix'},
+{id:'f',c:'veh',ic:'car',col:'#a855f7',x:.544,y:.6808,t:'Bravado Gauntlet Hellfire',cat:'Veículo Especial',r:'Grassrivers',d:'Alvo da lista de exportações do Randy: no canto sudoeste do pátio do ferro-velho.'},
+{id:'g',c:'op',ic:'op',col:'#ec4899',x:.38589,y:.4108,t:'Boliche Kingpin',cat:'Operação: Kolt Associates',r:'Port Gellhorn',d:'Um dos saques mais completos de Port Gellhorn: escopeta única Gutterball Moreland 850, relógio Crowex Octane "Orca" e um cofre com dinheiro.'},
+{id:'h',c:'saf',ic:'safe',col:'#14b8a6',x:.3867,y:.41041,t:'Cofre — Boliche Kingpin',cat:'Cofre com senha',r:'Port Gellhorn',d:'Arma sobre a mesa de sinuca; relógio na sala dos fundos.',code:'0300'},
+{id:'i',c:'gar',ic:'garage',col:'#3b82f6',x:.5112,y:.2019,t:'Garagem Secreta de Alift',cat:'Garagens',r:'Mount Kalaga',d:'Garagem escondida no parque, marcada por uma cadeira e uma fogueira. Uma das mais difíceis de achar.',ph:'guide-alift'},
+{id:'j',c:'col',ic:'star',col:'#f59e0b',x:.42949,y:.39837,t:'Obra no Motel Starlet',cat:'Saltos Acrobáticos',r:'Port Gellhorn',d:'Salto acrobático perto do Starlet Motel, onde começa o Capítulo 2.'},
+{id:'k',c:'saf',ic:'safe',col:'#14b8a6',x:.63124,y:.47605,t:'Lombank — Bayside',cat:'Banco',r:'Vice City',d:'Agência bancária em Bayside.'},
+{id:'l',c:'gar',ic:'garage',col:'#3b82f6',x:.62699,y:.4453,t:'Del Rio Boulevard (sob a ponte)',cat:'Sob as pontes',r:'Vice City',d:'Ponto de sobrevoo/passagem sob a ponte de Del Rio.'},
+{id:'m',c:'col',ic:'card',col:'#f43f5e',x:.54371,y:.77601,t:'Leonida Keys — Cartas',cat:'Colecionáveis: Cartas',r:'Leonida Keys',d:'Sequência de cartas colecionáveis ao longo das Keys.'},
+{id:'n',c:'op',ic:'op',col:'#ec4899',x:.70091,y:.5055,t:'Vice Beach — Operação',cat:'Operações e Gangues',r:'Vice Beach',d:'Ponto de operação em Vice Beach.'}];
+const RL=[['Leonida Keys',.54371,.77601],['Port Gellhorn',.38132,.38022],['Vice City',.61845,.55758],['Ambrosia',.52977,.38294],['Grassrivers',.49932,.72192],['Mount Kalaga',.50048,.27249],['Vice Beach',.70091,.5055]];
+const ROUTE=['a','b','c','d','e'];
+const stage=$('#stage'),world=$('#world'),layer=$('#layer'),S=2048;
+let sc=.5,tx=0,ty=0,min=.3;
+function clamp(){const w=stage.clientWidth,h=stage.clientHeight;min=Math.max(w,h)/S*0.9;sc=Math.max(min,Math.min(2.2,sc));const mw=S*sc;tx=mw<=w?(w-mw)/2:Math.min(0,Math.max(w-mw,tx));const mh=S*sc;ty=mh<=h?(h-mh)/2:Math.min(0,Math.max(h-mh,ty))}
+function apply(){clamp();world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;world.style.setProperty('--inv',(0.8/sc).toFixed(3))}
+function focus(x,y,z){sc=z;const w=stage.clientWidth,h=stage.clientHeight;tx=w/2-x*S*sc;ty=h/2-y*S*sc*1+ -40;world.style.transition='transform .6s';apply();setTimeout(()=>world.style.transition='',650)}
+// labels
+RL.forEach(([n,x,y])=>{const e=document.createElement('div');e.className='rl';e.textContent=n;e.style.left=x*100+'%';e.style.top=y*100+'%';layer.appendChild(e)});
+P.forEach(p=>{const e=document.createElement('div');e.className='pin';e.id='p'+p.id;e.style.cssText=`left:${p.x*100}%;top:${p.y*100}%;background:${p.col}`;e.innerHTML=`<svg viewBox="0 0 24 24">${I[p.ic]}</svg><span class="n"></span>`;e.onclick=ev=>{ev.stopPropagation();openSheet(p)};layer.appendChild(e);p.el=e});
+// pills
+let cat='all';
+const pills=$('#pills');Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement('div');b.className='pill'+(k==='all'?' on':'')+(k==='lock'?' lock':'');b.textContent=v;b.onclick=()=>{if(k==='lock'){location.href='https://play.google.com/store/apps/details?id=br.com.goes.leonidamap';return}cat=k;$$('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');filt()};pills.appendChild(b)});
+function filt(){const q=$('#q').value.toLowerCase();P.forEach(p=>{const ok=(cat==='all'||p.c===cat)&&(!q||(p.t+p.r+p.cat).toLowerCase().includes(q));p.el.style.display=ok?'grid':'none'});const f=P.filter(p=>p.el.style.display!=='none');if(q&&f.length===1)focus(f[0].x,f[0].y,1.4)}
+$('#q').oninput=filt;
+// sheet
+function openSheet(p){$$('.pin').forEach(x=>x.classList.remove('on'));p.el.classList.add('on');$('#sc').textContent=p.cat;$('#st').textContent=p.t;$('#sr').textContent='📍 '+p.r;$('#sd').textContent=p.d;const im=$('#sp');if(p.ph){im.src='./assets/'+p.ph+'.webp';im.style.display='block'}else im.style.display='none';$('#scode').innerHTML=p.code?`<div class="code"><b>${p.code}</b>Senha — o app guarda e permite copiar.</div>`:'';$('#sheet').classList.add('open');focus(p.x,p.y,Math.max(sc,1.1))}
+$('#sx').onclick=()=>{$('#sheet').classList.remove('open');$$('.pin').forEach(x=>x.classList.remove('on'))};
+// route
+let routeOn=false;
+$('#bRoute').onclick=function(){routeOn=!routeOn;this.classList.toggle('on',routeOn);const sv=$('#rsvg'),peg=$('#peg');layer.classList.toggle('route',routeOn);$('#rcard').style.display=routeOn?'flex':'none';
+ if(routeOn){const pts=ROUTE.map(i=>P.find(p=>p.id===i));sv.innerHTML=`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#0a3b44" stroke-width=".0042" stroke-linejoin="round"/><polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#19e3d1" stroke-width=".0026" stroke-dasharray=".008 .005" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="0" to="-.026" dur="1s" repeatCount="indefinite"/></polyline>`;
+ pts.forEach((p,i)=>{p.el.querySelector('.n').textContent=i+1;p.el.style.display='grid'});peg.style.display='block';peg.style.left=(pts[0].x*100-.7)+'%';peg.style.top=(pts[0].y*100+.2)+'%';
+ const b=pts.reduce((a,p)=>[Math.min(a[0],p.x),Math.max(a[1],p.x),Math.min(a[2],p.y),Math.max(a[3],p.y)],[1,0,1,0]);focus((b[0]+b[1])/2,(b[2]+b[3])/2,Math.min(2,.55/Math.max(b[1]-b[0],b[3]-b[2])*stage.clientHeight/S*1.3))}
+ else{sv.innerHTML='';peg.style.display='none';filt()}};
+// day/night
+let day=true;$('#bDay').onclick=function(){day=!day;$('#mimg').src='./assets/map-'+(day?'day':'night')+'.webp';this.textContent=day?'☀ Dia':'🌙 Noite'};
+// pan/zoom
+let drag=null;const pts=new Map();let pd=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.hud,.dock,.sheet,.bottombar,.routecard,.pin'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId);if(pts.size==2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd){sc*=d/pd;apply()}pd=d}else if(drag){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()}});
+['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{pts.delete(e.pointerId);pd=0;drag=null}));
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey){return}e.preventDefault();zoomAt(e.deltaY<0?1.15:.87,e.offsetX,e.offsetY)},{passive:false});
+function zoomAt(f,cx,cy){const o=sc;sc=Math.max(min,Math.min(2.2,sc*f));const r=sc/o;tx=cx-(cx-tx)*r;ty=cy-(cy-ty)*r;apply()}
+$('#bIn').onclick=()=>zoomAt(1.3,stage.clientWidth/2,stage.clientHeight/2);$('#bOut').onclick=()=>zoomAt(.77,stage.clientWidth/2,stage.clientHeight/2);
+$('#bReset').onclick=()=>{sc=0;tx=ty=0;apply()};
+sc=0;apply();focus(.6,.5,.95);
+addEventListener('resize',apply);
+// guide
+const G=[
+{im:'guide-alift',b:'01 · GARAGEM SECRETA',t:'Garagem Secreta de Alift',r:'Fica no Parque Nacional do Monte Kalaga, perto de uma cadeira e uma fogueira. Não aparece no mapa do jogo.',s:[['MAPA','Vá até Mount Kalaga e siga o ponto marcado no app.'],['01','Procure a cadeira ao lado da fogueira: a entrada fica por perto.'],['02','Entre e leve um carro registrado para guardar.']]},
+{im:'guide-vanessa',b:'06 · SENHA 92665',t:'Garagem Del Rio Blvd (Vanessa)',r:'A porta NÃO aceita a senha 92665 antes de destravar o laptop da Vanessa no Apartamento Bayside 201.',s:[['01','Cap. 3: no Bayside 201, destrave o laptop com Muffins – Queen – 15.'],['02','Leia a mensagem do WhatUp de "Unknown".'],['03','Só então vá à garagem e digite 92665.']]},
+{im:'guide-money',b:'DINHEIRO POR CAPÍTULO',t:'O melhor jeito de ganhar dinheiro em cada capítulo',r:'Não ande pelo mapa carregando bolsas. Guarde no porta-malas de um carro registrado ou faça a entrega logo.',s:[['DICA','Estacione na frente da loja do Yasmani e converse: ele compra as bolsas do porta-malas.'],['CAP. 3','Garagens liberam a venda direta e o parceiro pode vender as bolsas por você.']]},
+{im:null,b:'🔒 NO APP',t:'Mais 25 guias e 140 páginas',r:'Dinheiro, armas, trofeus, easter eggs, missões perdíveis e mais, todos com fotos reais e botão "ver no mapa".',s:[['APP','Baixe grátis na Google Play para ler tudo offline.']]}];
+let gi=0;
+function rg(){const g=G[gi];$('#gi').style.backgroundImage=g.im?`url(./assets/${g.im}.webp)`:'linear-gradient(135deg,#3a0f4f,#ff2d8f)';$('#gb').textContent=g.b;$('#gt').textContent=g.t;$('#gr').textContent=g.r;$('#gs').innerHTML=g.s.map(s=>`<div class="step"><i>${s[0]}</i><span>${s[1]}</span></div>`).join('');$('#gd').innerHTML=G.map((_,i)=>`<i class="${i==gi?'on':''}"></i>`).join('');$('#gn').textContent=`0${gi+1}/0${G.length} · Arraste pro lado ›`}
+$('#gp').onclick=()=>{gi=(gi+G.length-1)%G.length;rg()};$('#gx').onclick=()=>{gi=(gi+1)%G.length;rg()};rg();
+// wiki
+const V=[{n:'Truffade Thrax',m:'TRUFFADE',c:'SUPER',rl:'Hiper-esportivo AWD',im:'veh-thrax',ch:['AWD','2 lugares','Registrável'],st:[['Velocidade',8.7],['Aceleração',8.6],['Asfalto',7.5],['Off-road',3.8],['Resistência',3.0]]},
+{n:'Pegassi Toros',m:'PEGASSI',c:'SUV',rl:'Lamborghini Urus · 2019',im:'veh-toros',ch:['AWD','4 lugares','Rastreador','Registrável'],st:[['Velocidade',7.3],['Aceleração',7.3],['Asfalto',6.2],['Off-road',6.3],['Resistência',4.8]]},
+{n:'Canis Kamacho',m:'CANIS',c:'OFF-ROAD',rl:'4x4 off-road',im:'veh-kamacho',ch:['AWD','4 lugares','Registrável'],st:[['Velocidade',5.2],['Aceleração',5.4],['Asfalto',4.3],['Off-road',8.5],['Resistência',6.5]]}];
+const W=[{n:'Scorpio Nipper .38',m:'SCORPIO',c:'REVÓLVER',rl:'',im:'wep-1',ch:['Revólver','Raro'],st:[]},{n:'Duke 1922',m:'DUKE',c:'PISTOLA',rl:'',im:'wep-2',ch:['Pistola'],st:[]},{n:'Fairview Kalinga .50',m:'FAIRVIEW',c:'RIFLE',rl:'',im:'wep-3',ch:['Rifle','Longo alcance'],st:[]}];
+let wt='v';
+function rw(){const L=wt=='v'?V:W;$('#cards').innerHTML=L.map(v=>`<div class="vc"><div class="pic"><img src="./assets/${v.im}.webp" alt="${v.n}"><span class="b1">${v.m}</span><span class="b2">${v.c}</span></div><div class="in"><h4>${v.n}</h4><small>${v.rl}</small><div class="chips">${v.ch.map((c,i)=>`<span class="${i==0?'v':i==2?'r':'g'}">${c}</span>`).join('')}</div>${v.st.map(s=>`<div class="bar"><span>${s[0]}</span><div><i style="width:${s[1]*10}%"></i></div><em>${s[1]}</em></div>`).join('')}<a class="btn sm ghost" style="margin-top:10px" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">📍 Ver no mapa (app)</a></div></div>`).join('');$('#wh').textContent=wt=='v'?'3 de 268 veículos exibidos.':'3 de 99 armas exibidas.'}
+$$('[data-t]').forEach(b=>b.onclick=()=>{wt=b.dataset.t;$$('[data-t]').forEach(x=>x.classList.remove('on'));b.classList.add('on');rw()});rw();
+// studio
+const bg=$('#story');function setwp(s){bg.style.backgroundImage=`url(${s})`}
+$$('#wps img').forEach(i=>i.onclick=()=>{$$('#wps img').forEach(x=>x.classList.remove('on'));i.classList.add('on');setwp(i.getAttribute('src'))});setwp('./assets/wp-1.webp');
+let con='PS5';function tg(){$('#tg').textContent=con+' · '+($('#gt2').value||'SeuNome')}
+$$('#cons button').forEach(b=>b.onclick=()=>{$$('#cons button').forEach(x=>x.classList.remove('on'));b.classList.add('on');con=b.textContent;tg()});$('#gt2').oninput=tg;
+// cheats
+const K=(t,c='')=>`<span class="k ${c}">${t}</span>`;
+const CH={ps:[['US\$ 250.000 em dinheiro',[K('Celular ↑'),K('L1+R1'),K('↑'),K('→'),K('↓'),K('←'),K('↑'),K('←'),K('↓'),K('→')]],['Foco ilimitado',[K('Celular ↑'),K('L1+R1'),K('↓'),K('↑'),K('↑'),K('↓'),K('↑'),K('↓'),K('↑'),K('↓'),K('↑'),K('→')]]],
+xb:[['US\$ 250.000 em dinheiro',[K('Celular ↑'),K('LB+RB'),K('↑'),K('→'),K('↓'),K('←'),K('↑'),K('←'),K('↓'),K('→')]],['Foco ilimitado',[K('Celular ↑'),K('LB+RB'),K('↓'),K('↑'),K('↑'),K('↓'),K('↑'),K('↓'),K('↑'),K('↓'),K('↑'),K('→')]]]};
+function rc(c){$('#cheats').innerHTML=CH[c].map(x=>`<div class="cheat"><h4>${x[0]}</h4><div class="keys">${x[1].join('')}</div></div>`).join('')+'<div class="cheat lockcard"><div><b style="color:#fff">🔒 +88 códigos</b><br>no app, com busca e favoritos</div></div>'}
+$$('[data-c]').forEach(b=>b.onclick=()=>{$$('[data-c]').forEach(x=>x.classList.remove('on'));b.classList.add('on');rc(b.dataset.c)});rc('ps');
+// lightbox
+$$('.gal img,.phones img').forEach(i=>i.onclick=()=>{$('#lbi').src=i.src;$('#lb').style.display='grid'});
+// lang
+let en=false;$$('[data-en]').forEach(e=>e.dataset.pt=e.innerHTML);
+$('#lang').onclick=()=>{en=!en;$$('[data-en]').forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.pt);document.documentElement.lang=en?'en':'pt-BR'};
+</script>
 </body>
 </html>
