@@ -3,15 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abrir no LeonidaGPS</title>
+  <title>Abrir ponto no LeonidaGPS</title>
+  <meta name="theme-color" content="#080414" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <meta property="og:title" content="Localização compartilhada — LeonidaGPS" />
+  <meta property="og:description" content="Toque para abrir esse marcador exato no mapa interativo offline do LeonidaGPS ou baixar na Google Play." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c061c;
-      --card: #1a0f33;
-      --text: #f6f2ff;
-      --muted: #b9add6;
+      --bg: #080414;
+      --text: #f7f4ff;
+      --muted: #b8abdb;
       --cyan: #00e5ff;
       --pink: #ff2e93;
+      --orange: #ff7a45;
       --border: rgba(255, 255, 255, 0.14);
     }
     * { box-sizing: border-box; }
@@ -21,70 +32,242 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 80%, rgba(255, 46, 147, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.20), transparent 45%),
-        var(--bg);
+      padding: 20px 16px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 55% at 15% 85%, rgba(255, 46, 147, 0.26), transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 15%, rgba(0, 229, 255, 0.24), transparent 65%);
+      overflow-x: hidden;
     }
     .card {
+      position: relative;
       width: 100%;
-      max-width: 420px;
-      background: rgba(26, 15, 51, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 24px;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(28, 15, 58, 0.90), rgba(14, 7, 32, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 34px 26px 26px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
     }
-    .badge {
-      display: inline-block;
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
       font-size: 11px;
       font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: rgba(0, 229, 255, 0.18);
+      color: var(--cyan);
+    }
+
+    .icon-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 4px auto 16px;
+      display: grid;
+      place-items: center;
+    }
+    .icon-ring::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.35), rgba(255, 46, 147, 0.25) 60%, transparent 78%);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .icon-ring img {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.50);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 999px;
       color: var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      margin-bottom: 14px;
+      background: rgba(0, 229, 255, 0.11);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      margin-bottom: 12px;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
     h1 span { color: var(--cyan); }
-    p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-    .btn {
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+    }
+    .preview-strip img {
+      width: 52px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .preview-strip strong {
       display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .preview-strip span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 14px 18px;
-      border-radius: 14px;
+      border-radius: 15px;
       font-size: 15px;
       font-weight: 700;
       text-decoration: none;
       margin-bottom: 10px;
+      transition: transform 0.16s ease;
     }
-    .btn-primary { color: #0c061c; background: linear-gradient(90deg, var(--pink), #ff7a45); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      color: #090416;
+      background: linear-gradient(95deg, var(--pink), var(--orange));
+      box-shadow: 0 10px 26px rgba(255, 46, 147, 0.34);
+    }
     .btn-secondary {
       color: var(--cyan);
       background: rgba(0, 229, 255, 0.10);
-      border: 1px solid rgba(0, 229, 255, 0.45);
+      border: 1px solid rgba(0, 229, 255, 0.42);
     }
-    .back { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--cyan); text-decoration: none; }
-    .foot { margin-top: 12px; font-size: 12px; color: rgba(185, 173, 214, 0.72); }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .links a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .links a:hover { text-decoration: underline; }
+    .foot {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: rgba(184, 171, 219, 0.72);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.72; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge">LeonidaGPS · Mapa &amp; Guia</div>
+    <div class="top-bar">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnPt" type="button" class="active">PT-BR</button>
+        <button id="btnEn" type="button">EN</button>
+      </div>
+    </div>
+
+    <div class="icon-ring">
+      <img src="./assets/icon.png" alt="LeonidaGPS" />
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span id="badgeTxt">Localização compartilhada</span>
+    </div>
+
     <h1>Leonida<span>GPS</span></h1>
-    <p id="desc">Abrindo a localização exata no aplicativo… / Opening exact location in the app…</p>
+    <p id="desc">Abrindo a localização exata no aplicativo…</p>
+
+    <div class="preview-strip">
+      <img src="./assets/shot-route.webp" alt="Mapa LeonidaGPS" />
+      <div>
+        <strong id="stripTitle">Mapa Interativo Offline</strong>
+        <span id="markerNote">LeonidaGPS · 5.500+ pontos</span>
+      </div>
+    </div>
+
     <a id="btnOpen" class="btn btn-primary" href="#">Abrir no LeonidaGPS</a>
     <a id="btnStore" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Baixar na Google Play</a>
-    <a class="back" href="./index.html">&larr; Conhecer o LeonidaGPS</a>
-    <div class="foot" id="markerNote">App companheiro não oficial feito por fãs para GTA 6.</div>
+
+    <div class="links">
+      <a href="./index.html" id="linkHome">&larr; Conhecer o app</a>
+      <a href="./privacy_policy.html" id="linkPrivacy">Privacidade</a>
+    </div>
+    <div class="foot" id="footNote">App companheiro não oficial feito por fãs para GTA 6.</div>
   </div>
+
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
@@ -93,14 +276,13 @@
       var btnOpen = document.getElementById("btnOpen");
       var btnStore = document.getElementById("btnStore");
       var desc = document.getElementById("desc");
-      var note = document.getElementById("markerNote");
+      var markerNote = document.getElementById("markerNote");
+      var btnPt = document.getElementById("btnPt");
+      var btnEn = document.getElementById("btnEn");
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
 
       btnStore.href = storeUrl;
-      if (rawId) {
-        note.textContent = "Pin ID: " + rawId + " · App não oficial feito por fãs.";
-      }
 
-      var isAndroid = /Android/i.test(navigator.userAgent || "");
       var schemeUrl = rawId
         ? "leonidagps://p?id=" + encodeURIComponent(rawId)
         : "leonidagps://p";
@@ -110,12 +292,39 @@
 
       btnOpen.href = isAndroid ? intentUrl : schemeUrl;
 
+      function applyLang(lang) {
+        var isEn = lang === "en";
+        document.documentElement.lang = isEn ? "en" : "pt-BR";
+        document.title = isEn ? "Open pin in LeonidaGPS" : "Abrir ponto no LeonidaGPS";
+        btnPt.classList.toggle("active", !isEn);
+        btnEn.classList.toggle("active", isEn);
+        document.getElementById("badgeTxt").textContent = isEn ? "Shared Location" : "Localização compartilhada";
+        document.getElementById("stripTitle").textContent = isEn ? "Offline Interactive Map" : "Mapa Interativo Offline";
+        btnOpen.textContent = isEn ? "Open in LeonidaGPS" : "Abrir no LeonidaGPS";
+        btnStore.textContent = isEn ? "Get it on Google Play" : "Baixar na Google Play";
+        document.getElementById("linkHome").textContent = isEn ? "← Explore the app" : "← Conhecer o app";
+        document.getElementById("linkPrivacy").textContent = isEn ? "Privacy" : "Privacidade";
+        document.getElementById("footNote").textContent = isEn
+          ? "Unofficial fan-made companion app for GTA 6."
+          : "App companheiro não oficial feito por fãs para GTA 6.";
+        markerNote.textContent = rawId ? ("Pin ID: " + rawId) : (isEn ? "LeonidaGPS · 5,500+ pins" : "LeonidaGPS · 5.500+ pontos");
+
+        if (isAndroid && rawId) {
+          desc.textContent = isEn ? "Opening exact location in the app…" : "Abrindo a localização exata no aplicativo…";
+        } else if (!rawId) {
+          desc.textContent = isEn ? "Tap below to open LeonidaGPS or download on Google Play." : "Toque abaixo para abrir o LeonidaGPS ou baixar na Google Play.";
+        } else {
+          desc.textContent = isEn ? "On Android, this link opens straight to the pin. You can also download the app below." : "No Android, este link abre direto no marcador. Você também pode baixar o app abaixo.";
+        }
+      }
+
+      btnPt.addEventListener("click", function () { applyLang("pt"); });
+      btnEn.addEventListener("click", function () { applyLang("en"); });
+      var navLang = (navigator.language || "pt").toLowerCase();
+      applyLang(navLang.startsWith("pt") ? "pt" : "en");
+
       if (isAndroid && rawId) {
         window.location.replace(intentUrl);
-      } else if (!rawId) {
-        desc.textContent = "Toque abaixo para abrir o LeonidaGPS ou baixar na Google Play.";
-      } else {
-        desc.textContent = "No Android, este link abre direto no marcador. Você também pode baixar o app abaixo.";
       }
     })();
   </script>
