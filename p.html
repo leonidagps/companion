@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abrir no LeonidaGPS</title>
+  <style>
+    :root {
+      --bg: #0c061c;
+      --card: #1a0f33;
+      --text: #f6f2ff;
+      --muted: #b9add6;
+      --cyan: #00e5ff;
+      --pink: #ff2e93;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255, 46, 147, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.20), transparent 45%),
+        var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(26, 15, 51, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    h1 span { color: var(--cyan); }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary { color: #0c061c; background: linear-gradient(90deg, var(--pink), #ff7a45); }
+    .btn-secondary {
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+    }
+    .back { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--cyan); text-decoration: none; }
+    .foot { margin-top: 12px; font-size: 12px; color: rgba(185, 173, 214, 0.72); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">LeonidaGPS · Mapa &amp; Guia</div>
+    <h1>Leonida<span>GPS</span></h1>
+    <p id="desc">Abrindo a localização exata no aplicativo… / Opening exact location in the app…</p>
+    <a id="btnOpen" class="btn btn-primary" href="#">Abrir no LeonidaGPS</a>
+    <a id="btnStore" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Baixar na Google Play</a>
+    <a class="back" href="./index.html">&larr; Conhecer o LeonidaGPS</a>
+    <div class="foot" id="markerNote">App companheiro não oficial feito por fãs para GTA 6.</div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawId = (params.get("id") || "").trim();
+      var storeUrl = "https://play.google.com/store/apps/details?id=br.com.goes.leonidamap";
+      var btnOpen = document.getElementById("btnOpen");
+      var btnStore = document.getElementById("btnStore");
+      var desc = document.getElementById("desc");
+      var note = document.getElementById("markerNote");
+
+      btnStore.href = storeUrl;
+      if (rawId) {
+        note.textContent = "Pin ID: " + rawId + " · App não oficial feito por fãs.";
+      }
+
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      var schemeUrl = rawId
+        ? "leonidagps://p?id=" + encodeURIComponent(rawId)
+        : "leonidagps://p";
+      var intentUrl = rawId
+        ? "intent://p?id=" + encodeURIComponent(rawId) + "#Intent;scheme=leonidagps;package=br.com.goes.leonidamap;S.browser_fallback_url=" + encodeURIComponent(storeUrl) + ";end"
+        : "intent://p#Intent;scheme=leonidagps;package=br.com.goes.leonidamap;S.browser_fallback_url=" + encodeURIComponent(storeUrl) + ";end";
+
+      btnOpen.href = isAndroid ? intentUrl : schemeUrl;
+
+      if (isAndroid && rawId) {
+        window.location.replace(intentUrl);
+      } else if (!rawId) {
+        desc.textContent = "Toque abaixo para abrir o LeonidaGPS ou baixar na Google Play.";
+      } else {
+        desc.textContent = "No Android, este link abre direto no marcador. Você também pode baixar o app abaixo.";
+      }
+    })();
+  </script>
+</body>
+</html>

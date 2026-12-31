@@ -3,77 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leonida Map — Interactive Offline Map &amp; Guide</title>
+  <title>LeonidaGPS — Mapa Offline, Rotas GPS &amp; Guia para GTA 6</title>
+  <meta name="description" content="LeonidaGPS: app companheiro não oficial feito por fãs para GTA 6 com mapa interativo offline (5.500+ pontos), rotas GPS, 28 guias visuais, Wiki completa e Estúdio de Stories." />
   <style>
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(255, 77, 158, 0.16), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.14), transparent 45%),
-                  #0f0a1e;
-      color: #f1f5f9;
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+    :root {
+      --bg: #0c061c;
+      --card: rgba(26, 15, 51, 0.90);
+      --text: #f6f2ff;
+      --muted: #bdb0da;
+      --cyan: #00e5ff;
+      --pink: #ff2e93;
+      --gold: #ffc744;
+      --border: rgba(255, 255, 255, 0.12);
     }
-    .box {
-      max-width: 560px;
-      width: 100%;
-      background: #1a1230;
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 20px;
-      padding: 32px 28px;
-      text-align: center;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 12% 85%, rgba(255, 46, 147, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(0, 229, 255, 0.20), transparent 44%),
+        radial-gradient(circle at 50% 0%, rgba(255, 130, 66, 0.12), transparent 36%),
+        var(--bg);
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--cyan); }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: rgba(0, 229, 255, 0.18);
+      color: var(--cyan);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.11);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      background: linear-gradient(90deg, #ffffff 0%, #22d3ee 55%, #ff4d9e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
     }
-    p { color: #cbd5e1; line-height: 1.6; }
-    .links {
+    h1 span { color: var(--cyan); }
+    .lead {
+      margin: 0 0 22px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+    .actions {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    a.btn {
-      display: block;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 12px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 14px;
       font-weight: 700;
-      color: #0f0a1e;
-      background: linear-gradient(90deg, #22d3ee, #ff4d9e);
-    }
-    a.sec {
-      display: block;
+      font-size: 15px;
       text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      color: #f1f5f9;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
     }
-    .foot { margin-top: 22px; font-size: 0.82rem; color: #94a3b8; }
+    .btn-primary {
+      color: #0c061c;
+      background: linear-gradient(90deg, var(--pink), #ff7a45);
+    }
+    .btn-secondary {
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .feat h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .feat p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(189, 176, 218, 0.78);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .disclaimer { font-size: 12px; margin-top: 8px; opacity: 0.85; }
   </style>
 </head>
 <body>
-  <main class="box">
-    <h1>Leonida Map</h1>
-    <p>
-      Mapa interativo 100% offline, guia de história, Platina, códigos de trapaça, Wiki de armas, veículos, fauna e edições especiais.
-    </p>
-    <div class="links">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Google Play Store</a>
-      <a class="sec" href="privacy_policy.html">Política de Privacidade e Termos de Uso / Privacy &amp; Terms</a>
-      <a class="sec" href="mailto:support.leonidamap@gmail.com">Suporte: support.leonidamap@gmail.com</a>
-    </div>
-    <p class="foot">Aplicativo não oficial feito por fãs · <code>br.com.goes.leonidamap</code></p>
-  </main>
+  <div class="wrap">
+    <header>
+      <div class="brand">Leonida<span>GPS</span></div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnPt" type="button" class="active">PT-BR</button>
+        <button id="btnEn" type="button">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-pt="App de Fãs Não Oficial · GTA 6" data-en="Unofficial Fan App · GTA 6">App de Fãs Não Oficial · GTA 6</div>
+      <h1>Leonida<span>GPS</span></h1>
+      <p class="lead"
+         data-pt="Mapa interativo offline com mais de 5.500 pontos, rotas GPS sequenciais, checklist 100%, 28 guias visuais (150 páginas), Wiki completa e Estúdio de Stories para PS5, Xbox e PC."
+         data-en="Offline interactive map with 5,500+ markers, sequential GPS routes, 100% completion tracker, 28 visual guides (150 pages), full offline Wiki, and Share Studio for PS5, Xbox &amp; PC.">
+        Mapa interativo offline com mais de 5.500 pontos, rotas GPS sequenciais, checklist 100%, 28 guias visuais (150 páginas), Wiki completa e Estúdio de Stories para PS5, Xbox e PC.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap"
+           data-pt="Baixar na Google Play" data-en="Get it on Google Play">Baixar na Google Play</a>
+        <a class="btn btn-secondary" href="./privacy_policy.html"
+           data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="feat">
+        <h3><span class="dot" style="background:var(--cyan)"></span><span data-pt="5.500+ Marcadores Offline" data-en="5,500+ Offline Markers">5.500+ Marcadores Offline</span></h3>
+        <p data-pt="Camadas Dia e Noite, zoom profundo, busca com histórico, favoritos, notas e filtro Meta 100%."
+           data-en="Day &amp; Night layers, deep zoom, search history, favorites, personal notes, and 100% Goal filter.">
+          Camadas Dia e Noite, zoom profundo, busca com histórico, favoritos, notas e filtro Meta 100%.
+        </p>
+      </div>
+      <div class="feat">
+        <h3><span class="dot" style="background:var(--pink)"></span><span data-pt="28 Guias Visuais (150 págs.)" data-en="28 Visual Guides (150 pages)">28 Guias Visuais (150 págs.)</span></h3>
+        <p data-pt="Dinheiro por capítulo, garagens secretas, assaltos/cofres, capítulos 1–5, finais e easter eggs."
+           data-en="Money per chapter, secret garages, robberies/safes, Chapters 1–5, endings, and easter eggs.">
+          Dinheiro por capítulo, garagens secretas, assaltos/cofres, capítulos 1–5, finais e easter eggs.
+        </p>
+      </div>
+      <div class="feat">
+        <h3><span class="dot" style="background:var(--gold)"></span><span data-pt="Wiki + PS5 · Xbox · PC" data-en="Wiki + PS5 · Xbox · PC">Wiki + PS5 · Xbox · PC</span></h3>
+        <p data-pt="99 armas, 268 veículos com desempenho, 243 animais, 76 trajes/relógios, 96 códigos e troféus/1.000G."
+           data-en="99 weapons, 268 vehicles with stats, 243 wildlife entries, 76 outfits/watches, 96 cheats &amp; trophies/1,000G.">
+          99 armas, 268 veículos com desempenho, 243 animais, 76 trajes/relógios, 96 códigos e troféus/1.000G.
+        </p>
+      </div>
+      <div class="feat">
+        <h3><span class="dot" style="background:#c084fc"></span><span data-pt="Estúdio &amp; Links de Marcadores" data-en="Share Studio &amp; Pin Links">Estúdio &amp; Links de Marcadores</span></h3>
+        <p data-pt="Cards 9:16, stickers PNG transparentes e compartilhamento de pontos em 3 zooms com link direto."
+           data-en="9:16 cards, transparent PNG stickers, and 3-zoom pin sharing with direct links to the app.">
+          Cards 9:16, stickers PNG transparentes e compartilhamento de pontos em 3 zooms com link direto.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="./privacy_policy.html" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:support.leonidamap@gmail.com">support.leonidamap@gmail.com</a>
+      </div>
+      <div class="disclaimer"
+           data-pt="LeonidaGPS é um app companheiro independente e não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pela Rockstar Games ou Take-Two Interactive."
+           data-en="LeonidaGPS is an independent, unofficial fan-made companion app. It is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.">
+        LeonidaGPS é um app companheiro independente e não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pela Rockstar Games ou Take-Two Interactive.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btnPt = document.getElementById("btnPt");
+      var btnEn = document.getElementById("btnEn");
+      function applyLang(lang) {
+        var isEn = lang === "en";
+        document.documentElement.lang = isEn ? "en" : "pt-BR";
+        btnPt.classList.toggle("active", !isEn);
+        btnEn.classList.toggle("active", isEn);
+        document.querySelectorAll("[data-pt][data-en]").forEach(function (el) {
+          el.textContent = isEn ? el.getAttribute("data-en") : el.getAttribute("data-pt");
+        });
+      }
+      btnPt.addEventListener("click", function () { applyLang("pt"); });
+      btnEn.addEventListener("click", function () { applyLang("en"); });
+      var navLang = (navigator.language || "pt").toLowerCase();
+      applyLang(navLang.startsWith("pt") ? "pt" : "en");
+    })();
+  </script>
 </body>
 </html>
