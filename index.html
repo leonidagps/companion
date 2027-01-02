@@ -62,50 +62,75 @@ section{padding:48px 0}
 h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.5px}
 .sub{color:var(--mut);margin:8px 0 22px;max-width:720px}
 .tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin-bottom:6px}
-/* MAP */
-.stage{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #ffffff20;background:#4f96ad;touch-action:none;box-shadow:0 30px 80px #000a}
+/* MAP — 9:16 PHONE SHOWCASE */
+.map-layout{display:grid;grid-template-columns:370px 1fr;gap:32px;align-items:start}
+.phone-frame{padding:10px;border-radius:38px;background:linear-gradient(145deg,#2a184a,#0e071c);border:2px solid #ffffff26;box-shadow:0 32px 80px #000c,inset 0 0 0 1px #ffffff12;position:relative;max-width:370px;width:100%;margin:0 auto}
+.phone-notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:25;width:82px;height:18px;border-radius:999px;background:#070311e8;border:1px solid #ffffff16;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none}
+.phone-notch i{display:block;width:32px;height:4px;border-radius:99px;background:#ffffff24}
+.phone-notch b{display:block;width:6px;height:6px;border-radius:50%;background:#19e3d144;border:1px solid #19e3d166}
+.stage{position:relative;width:100%;aspect-ratio:9/16;border-radius:28px;overflow:clip;border:1px solid #ffffff18;background:#4f96ad;touch-action:none}
 .world{position:absolute;left:0;top:0;width:2048px;height:2048px;transform-origin:0 0;cursor:grab;will-change:transform}
 .world img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.rl{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));font:700 26px "Arial Narrow",Impact,sans-serif;letter-spacing:2px;color:#ffffffc8;text-shadow:0 1px 3px #000c,0 0 8px #0008;text-transform:uppercase;white-space:nowrap;pointer-events:none}
-.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #000a;transition:transform .15s;transform:scale(var(--inv,1))}
-.pin:hover,.pin.on{transform:scale(calc(var(--inv,1)*1.25));z-index:5}
-.pin svg{width:18px;height:18px;fill:#fff;position:static}
-.pin .n{position:absolute;top:-12px;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#052;font:800 12px system-ui;display:none;place-items:center;border:2px solid #0c2a35}
+.rl{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));font:700 24px "Arial Narrow",Impact,sans-serif;letter-spacing:2px;color:#ffffffc8;text-shadow:0 1px 3px #000c,0 0 8px #0008;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #000a;transition:transform .15s;transform:scale(var(--inv,1))}
+.pin:hover,.pin.on{transform:scale(calc(var(--inv,1)*1.28));z-index:5;box-shadow:0 0 0 4px #ffffff44,0 4px 14px #000c}
+.pin svg{width:17px;height:17px;fill:#fff;position:static}
+.pin .n{position:absolute;top:-11px;right:-11px;width:20px;height:20px;border-radius:50%;background:var(--cyan);color:#052;font:800 11px system-ui;display:none;place-items:center;border:2px solid #0c2a35}
 .route .pin .n{display:grid}
-.peg{position:absolute;width:30px;height:46px;margin:-40px 0 0 -15px;pointer-events:none;display:none}
-.peg i{position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:#ff8a00;border:2px solid #7a3d00}
-.peg b{position:absolute;left:0;top:18px;width:30px;height:28px;border-radius:13px 13px 6px 6px;background:#ff8a00;border:2px solid #7a3d00}
-.hud{position:absolute;left:14px;right:14px;top:14px;z-index:10;pointer-events:none}
-.search{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#12102aF0;border:1px solid #ffffff18;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px #0008}
-.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:15px;min-width:0}
-.search svg{width:20px;fill:#c9b8ff}
-.pills{pointer-events:auto;display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-.pill{flex:none;padding:8px 15px;border-radius:999px;background:#12102aE6;border:1px solid #ffffff1c;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-.pill.on{border-color:var(--pink);background:#3a0f3cE6}
+.peg{position:absolute;width:26px;height:40px;margin:-34px 0 0 -13px;pointer-events:none;display:none}
+.peg i{position:absolute;left:4px;top:0;width:18px;height:18px;border-radius:50%;background:#ff8a00;border:2px solid #7a3d00}
+.peg b{position:absolute;left:0;top:16px;width:26px;height:24px;border-radius:11px 11px 5px 5px;background:#ff8a00;border:2px solid #7a3d00}
+.hud{position:absolute;left:10px;right:10px;top:30px;z-index:10;pointer-events:none}
+.search{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#12102aF2;border:1px solid #ffffff1c;border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px #0008}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:12.5px;min-width:0}
+.search svg{width:16px;flex:none;fill:#c9b8ff}
+.pills{pointer-events:auto;display:flex;gap:6px;margin-top:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pill{flex:none;padding:6px 11px;border-radius:999px;background:#12102aE8;border:1px solid #ffffff1c;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer}
+.pill.on{border-color:var(--pink);background:#3a0f3cE8}
 .pill.lock{opacity:.75}
-.dock{position:absolute;right:14px;bottom:90px;z-index:10;display:flex;flex-direction:column;gap:6px;background:#12102aF0;border-radius:30px;padding:8px;border:1px solid #ffffff18}
-.dock button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.dock{position:absolute;right:10px;bottom:70px;z-index:10;display:flex;flex-direction:column;gap:5px;background:#12102aF2;border-radius:26px;padding:6px;border:1px solid #ffffff18}
+.dock button{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff10;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
 .dock button.on{background:#19e3d133;color:var(--cyan)}
-.dock button svg{width:22px;fill:currentColor}
-.bottombar{position:absolute;left:14px;bottom:14px;z-index:10;display:flex;gap:10px;align-items:center}
-.chip{background:#12102aF0;border:1px solid #ffffff18;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14px}
-.chip.guide{background:#2a0f3aF0;border-color:#ff2d8f88}
-.chip.guide small{display:block;color:var(--orange);font-weight:600;font-size:11px}
-.routecard{position:absolute;left:14px;right:80px;bottom:72px;z-index:11;background:#150a2bF5;border:1px solid #ff2d8f66;border-radius:18px;padding:11px 16px;display:none;align-items:center;gap:10px}
-.routecard b{font-size:14px}.routecard small{display:block;color:var(--mut);font-size:12px}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:92%;overflow:auto;background:linear-gradient(180deg,#3a0f4a,#150a2b 30%);border-radius:26px 26px 0 0;padding:18px 20px 20px;transform:translateY(105%);transition:transform .3s;box-shadow:0 -14px 40px #000a}
-.sheet.open{transform:none}
-.sheet .grab{width:60px;height:5px;border-radius:9px;background:#ffffff40;margin:-6px auto 14px}
-.sheet .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff10;color:#fff;cursor:pointer;font-size:16px}
-.sheet .cat{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--pink);text-transform:uppercase}
-.sheet h3{font-size:24px;margin:2px 40px 2px 0}
-.sheet .reg{color:var(--mut);font-size:13px;margin-bottom:10px}
-.sheet img.ph{width:100%;max-height:230px;object-fit:cover;border-radius:16px;margin:8px 0;background:#000}
-.sheet p{color:#dcd2f0;font-size:14px}
-.sheet .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.code{margin-top:12px;border-left:3px solid var(--cyan);background:#ffffff0a;border-radius:12px;padding:10px 14px;font-size:13px;color:#cfd}
-.code b{font:700 26px ui-monospace,monospace;letter-spacing:6px;color:var(--cyan);display:block}
+.dock button svg{width:18px;fill:currentColor}
+.bottombar{position:absolute;left:10px;right:10px;bottom:10px;z-index:10;display:flex;gap:8px;align-items:center}
+.chip{background:#12102aF2;border:1px solid #ffffff18;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap}
+.chip.guide{background:#2a0f3aF2;border-color:#ff2d8f88;margin-left:auto}
+.chip.guide small{display:block;color:var(--orange);font-weight:600;font-size:9.5px;line-height:1.1}
+.routecard{position:absolute;left:10px;right:62px;bottom:62px;z-index:11;background:#150a2bF5;border:1px solid #ff2d8f66;border-radius:14px;padding:8px 12px;display:none;align-items:center;gap:8px}
+.routecard b{font-size:12px}.routecard small{display:block;color:var(--mut);font-size:10.5px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:78%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;background:linear-gradient(180deg,#3a0f4a,#150a2b 26%);border-radius:22px 22px 0 0;padding:14px 16px 16px;transform:translateY(105%);visibility:hidden;pointer-events:none;transition:transform .28s ease,visibility .28s ease;box-shadow:0 -12px 34px #000c}
+.sheet::-webkit-scrollbar{width:4px}
+.sheet::-webkit-scrollbar-track{background:transparent}
+.sheet::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:9px}
+.sheet.open{transform:none;visibility:visible;pointer-events:auto}
+.sheet .grab{width:46px;height:4px;border-radius:9px;background:#ffffff40;margin:-4px auto 10px}
+.sheet .x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff12;color:#fff;cursor:pointer;font-size:13px;display:grid;place-items:center}
+.sheet-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:34px;margin-bottom:3px}
+.sheet .cat{font-size:10.5px;letter-spacing:1.2px;font-weight:800;color:var(--pink);text-transform:uppercase}
+.badge-tip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#19e3d122;border:1px solid #19e3d166;color:var(--cyan)}
+.sheet h3{font-size:17px;line-height:1.2;margin:2px 32px 2px 0}
+.sheet .reg{color:var(--mut);font-size:11.5px;margin-bottom:7px}
+.sheet img.ph{width:100%;height:150px;object-fit:cover;border-radius:14px;margin:6px 0 8px;background:#000;border:1px solid #ffffff16}
+.sheet p{color:#dcd2f0;font-size:12.5px;line-height:1.45}
+.tipbox{margin-top:8px;border-left:3px solid var(--orange);background:#ff9f1c14;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#ffe4b8;line-height:1.38}
+.tipbox b{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:2px}
+.sheet .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.code{margin-top:8px;border-left:3px solid var(--cyan);background:#19e3d112;border-radius:10px;padding:8px 11px;font-size:11.5px;color:#cfd}
+.code b{font:800 21px ui-monospace,monospace;letter-spacing:5px;color:var(--cyan);display:block;line-height:1.2}
+.map-side{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.map-side h3{font-size:20px;letter-spacing:-.3px}
+.map-side>p{color:var(--mut);font-size:14.5px;max-width:560px}
+.spot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spot{display:flex;gap:11px;align-items:center;text-align:left;background:var(--card);border:1px solid #ffffff18;border-radius:16px;padding:10px;cursor:pointer;color:var(--txt);transition:border-color .15s,transform .15s,background .15s}
+.spot:hover,.spot.on{border-color:var(--cyan);background:var(--card2);transform:translateY(-2px)}
+.spot img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#0b0618;border:1px solid #ffffff16}
+.spot .si{min-width:0;display:flex;flex-direction:column;gap:2px}
+.spot .sb{font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:.3px}
+.spot b{font-size:13.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spot small{font-size:11px;color:var(--mut)}
+.map-tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.map-tips span{font-size:12px;color:#d8ccf2;background:#ffffff0a;border:1px solid #ffffff16;border-radius:999px;padding:6px 12px}
 .hint{font-size:12px;color:var(--mut);margin-top:10px;text-align:center}
 /* guide */
 .gwrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
@@ -196,7 +221,7 @@ ul.feat li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:5
 .pro-tile .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#ffffff0d;border:1px solid #ffffff18}
 .pro-tile h4{font-size:15px}
 .pro-tile p{font-size:13px;color:var(--mut)}
-.pro-tile code{font-family:ui-monospace,monospace;font-size:11px;color:var(--cyan);background:#19e3d114;padding:1px 6px;border-radius:6px}
+.pro-tile code{font-family:ui-monospace,monospace;font-size:11px;color:var(--cyan);background:#19e3d114;padding:1px 6px;border-radius:6px;white-space:nowrap}
 /* cheats */
 .keys{display:flex;gap:5px;flex-wrap:wrap}
 .k{min-width:32px;height:32px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font:800 13px system-ui;background:#2a2150;border:1px solid #ffffff30;color:#fff}
@@ -212,7 +237,8 @@ ul.feat li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:5
 footer{padding:30px 0 50px;color:var(--mut);font-size:12px;text-align:center}
 footer a{text-decoration:underline}
 #lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:100}#lb img{max-height:92vh;max-width:94vw;border-radius:16px}
-@media(max-width:860px){.hero,.gwrap,.sgrid,.dgrid{grid-template-columns:1fr}.cards,.pro-grid{grid-template-columns:1fr}.stage{height:560px}nav .links{display:none}.cta{padding:26px 16px}}
+@media(max-width:920px){.map-layout{grid-template-columns:1fr}.spot-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.hero,.gwrap,.sgrid,.dgrid{grid-template-columns:1fr}.cards,.pro-grid{grid-template-columns:1fr}nav .links{display:none}.cta{padding:26px 16px}}
 </style>
 </head>
 <body>
@@ -223,7 +249,7 @@ footer a{text-decoration:underline}
 <a href="#guias" data-en="Guides">Guias</a>
 <a href="#wiki">Wiki</a>
 <a href="#estudio" data-en="Studio">Estúdio</a>
-<a href="#duelo" data-en="Duel &amp; Pro">Duelo &amp; Pro</a>
+<a href="#duelo" data-en="Duel &amp; Extras">Duelo &amp; Extras</a>
 <a href="#codigos" data-en="Cheats">Códigos</a>
 </div>
 <button class="lang" id="lang">PT | EN</button>
@@ -239,7 +265,7 @@ footer a{text-decoration:underline}
 <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="▶ Download on Google Play">▶ Baixar na Google Play</a>
 <a class="btn ghost" href="#mapa" style="margin-left:8px" data-en="Try the map">Testar o mapa</a>
 <div class="stats">
-<div><b>5.520+</b><span data-en="map points">pontos no mapa</span></div>
+<div><b data-en="5,520+">5.520+</b><span data-en="map points">pontos no mapa</span></div>
 <div><b>480</b><span data-en="cards">cartas</span></div>
 <div><b>268</b><span data-en="vehicles">veículos</span></div>
 <div><b>99</b><span data-en="weapons">armas</span></div>
@@ -251,20 +277,36 @@ footer a{text-decoration:underline}
 </header>
 
 <section id="mapa">
-<span class="tag" data-en="LIVE DEMO">DEMO AO VIVO</span>
-<h2 data-en="The real map. Drag, zoom, tap.">O mapa de verdade. Arraste, dê zoom, toque.</h2>
-<p class="sub" data-en="15 viral highlights out of 5,520+ points. Search “barbie”, “brian”, “mushroom” or “whale”, switch Day/Night and simulate a GPS route.">15 destaques virais dos 5.520+ pontos. Busque “barbie”, “brian”, “cogumelo” ou “baleia”, troque Dia/Noite e simule uma rota GPS.</p>
+<span class="tag" data-en="LIVE DEMO · 9:16">DEMO AO VIVO · 9:16</span>
+<h2 data-en="The real map — just like on your phone.">O mapa de verdade — igual na tela do celular.</h2>
+<p class="sub" data-en="16 curated highlights out of 5,520+ points, with real photos, keypad PINs and practical tips. Tap a card on the right or explore straight inside the 9:16 phone screen.">16 destaques reais dos 5.520+ pontos, com fotos, senhas de cofres e dicas práticas. Toque em um card ao lado ou navegue direto na tela 9:16 do celular.</p>
+<div class="map-layout">
+<div class="phone-frame">
+<div class="phone-notch"><i></i><b></b></div>
 <div class="stage" id="stage">
 <div class="world" id="world"><img id="mimg" src="./assets/map-day.webp" alt="Mapa de Leonida"><svg id="rsvg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg><div id="layer"></div><div class="peg" id="peg"><i></i><b></b></div></div>
-<div class="hud"><div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" placeholder="Buscar em Leonida (ex: barbie, brian, baleia)..." autocomplete="off"></div>
+<div class="hud"><div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" placeholder="Buscar em Leonida..." autocomplete="off"></div>
 <div class="pills" id="pills"></div></div>
 <div class="dock"><button id="bRoute" title="Rota GPS"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 20.3 12 17l7.5 3.3z"/></svg></button><button id="bIn">+</button><button id="bOut">−</button><button id="bReset">◎</button></div>
-<div class="routecard" id="rcard"><div><b id="rt">Rota Demo (5) · #1 Apartamentos Bayside</b><small id="rs">Rota GPS simulada · toque nos pinos numerados</small></div></div>
-<div class="bottombar"><div class="chip" id="bDay">☀ Dia</div><a class="chip guide" href="#guias"><span>📖</span><span id="gchip">Guia &amp; Wiki<small>História · Platina · Mistérios</small></span></a></div>
-<div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sx">✕</button><div class="cat" id="sc"></div><h3 id="st"></h3><div class="reg" id="sr"></div><img class="ph" id="sp" alt=""><p id="sd"></p><div id="scode"></div>
-<div class="row"><a class="btn sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Open in app (free)">Abrir no app (grátis)</a><a class="btn sm ghost" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Unlock 5,520+ points">Liberar 5.520+ pontos</a></div></div>
+<div class="routecard" id="rcard"><div><b id="rt">Rota Demo (5)</b><small id="rs">Toque nos pinos numerados</small></div></div>
+<div class="bottombar"><div class="chip" id="bDay">☀ Dia</div><a class="chip guide" href="#guias"><span>📖</span><span id="gchip">Guia &amp; Wiki<small>História · Platina</small></span></a></div>
+<div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sx">✕</button><div class="sheet-top"><span class="cat" id="sc"></span><span class="badge-tip" id="sbadge"></span></div><h3 id="st"></h3><div class="reg" id="sr"></div><img class="ph" id="sp" alt=""><p id="sd"></p><div id="stip"></div><div id="scode"></div>
+<div class="row"><a class="btn sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Open in app (free)">Abrir no app (grátis)</a><a class="btn sm ghost" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="5,520+ points">5.520+ pontos</a></div></div>
 </div>
-<p class="hint" data-en="Demo with 15 of the 5,520+ points. Full database, progress tracking, personal notes and offline mode live in the app.">Demonstração com 15 dos 5.520+ pontos. Banco completo, progresso, notas e modo offline estão no app.</p>
+</div>
+<div class="map-side">
+<h3 data-en="Tap to inspect highlights with photos &amp; tips">Toque para ver destaques com fotos e dicas reais</h3>
+<p data-en="Every marker in LeonidaGPS shows exactly what you get, keypad passwords, missable alerts and how to unlock hidden rooms — all offline on Android.">No LeonidaGPS, cada marcador mostra o que você ganha, senhas de portas/cofres, alertas de perdíveis e como liberar locais secretos — tudo offline no Android.</p>
+<div class="spot-grid" id="spotGrid"></div>
+<div class="map-tips">
+<span data-en="🖱 Drag &amp; zoom on the phone">🖱 Arraste e dê zoom no celular</span>
+<span data-en="🌙 Toggle Day / Night">🌙 Troque Dia / Noite</span>
+<span data-en="🧭 Tap the arrow for GPS route">🧭 Toque na seta para Rota GPS</span>
+<span data-en="🔎 Search: barbie, brian, bunker, rhino">🔎 Busque: barbie, brian, bunker, rhino</span>
+</div>
+</div>
+</div>
+<p class="hint" data-en="Demo with 16 of the 5,520+ points. Full database, progress tracking, personal notes and offline mode are free in the app.">Demonstração com 16 dos 5.520+ pontos. Banco completo, progresso, notas e modo offline estão grátis no app.</p>
 </section>
 
 <section id="guias">
@@ -329,7 +371,7 @@ footer a{text-decoration:underline}
 <div class="vs-foot" id="vsFoot">LEONIDAGPS APP · Google Play</div>
 </div>
 <div>
-<span class="tag" data-en="NEW IN v63 · FRIENDS &amp; PRO TOOLS">NOVO NA v63 · DUELO &amp; FERRAMENTAS PRO</span>
+<span class="tag" data-en="100% FREE · DUEL &amp; EXTRAS">100% GRÁTIS · DUELO &amp; RECURSOS</span>
 <h2 data-en="Challenge friends. Never lose your save.">Desafie amigos. Nunca perca seu progresso.</h2>
 <p class="sub" data-en="Compare trophies, 18 card sets and 100% progress with a 9:16 VS Story Card — plus zero-login AES-256 cloud backup, shareable GPS routes and offline screenshot OCR.">Compare troféus, 18 conjuntos de cartas e meta 100% com Card VS 9:16 — além de backup AES-256 sem login, rotas GPS por link e leitor de print OCR offline.</p>
 <div class="seg" id="duelPresets"></div>
@@ -384,34 +426,55 @@ const CATS=[
 ];
 
 const P=[
-  {id:'barbie',c:'veh',ic:'car',col:'#ec4899',x:.67892,y:.399,t:'Carro da Barbie — Cotton Candy Devanity',tEn:'Barbie Car — Cotton Candy Devanity',cat:'Veículo Especial',catEn:'Standout Vehicle',r:'Ambrosia',d:'Na garagem da famosa Mansão Rosa cheia de flamingos ("Barbie House") em Waning Sands! Clássico \'59 Albany Devanity rosa-algodão-doce — trancado e com alarme.',dEn:'Inside the garage of the famous flamingo-filled pink mansion ("Barbie House") in Waning Sands! Classic pink \'59 Albany Devanity — locked and alarmed.',kw:'barbie rosa flamingos devanity carro da barbie pink'},
-  {id:'brian',c:'veh',ic:'car',col:'#22c55e',x:.6682,y:.4910,t:'Carro do Brian — Penumbra FF (Paul Walker)',tEn:'Brian\'s Car — Penumbra FF (Paul Walker)',cat:'Veículo Especial',catEn:'Standout Vehicle',r:'Vice Beach',d:'\'97 Maibatsu Penumbra FF verde-limão e azul com placa "HAD YOU" — homenagem ao Eclipse do Brian O\'Conner em Velozes e Furiosos! Fica na Neptune Circle (Vespucci Island).',dEn:'Lime-green & blue \'97 Maibatsu Penumbra FF with "HAD YOU" plate — tribute to Brian O\'Conner\'s Eclipse from The Fast and the Furious! Located on Neptune Circle (Vespucci Island).',kw:'brian paul walker velozes furiosos eclipse fast furious had you carro do brian'},
-  {id:'mush',c:'sec',ic:'sec',col:'#f59e0b',x:.5912,y:.2568,t:'Labirinto dos Cogumelos (+Estamina)',tEn:'Mushroom Trip / Mind Maze (+Stamina)',cat:'Segredo & Easter Egg',catEn:'Secret & Easter Egg',r:'Mount Kalaga',d:'Na margem sudeste do Lago Tallaloko (perto da op. M7), entre no contêiner laranja aberto e coma a caixa "???" — o labirinto alucinógeno (~5 min) dá +Estamina PERMANENTE (Jason e Lucia)!',dEn:'SE shore of Lake Tallaloko (near the M7 op): enter the open orange container and eat the "???" box — finishing the ~5-min hallucination maze grants PERMANENT max Stamina (Jason & Lucia)!',ph:'pin-mushrooms',kw:'cogu cogumelo cogumelos mushroom mind maze labirinto estamina stamina tallaloko'},
-  {id:'cats',c:'sec',ic:'sec',col:'#a855f7',x:.4173,y:.4974,t:'Casa dos Gatos (Cat Lady House)',tEn:'Cat Farmhouse (Cat Lady House)',cat:'Segredo & Easter Egg',catEn:'Secret & Easter Egg',r:'Port Gellhorn',d:'Fazenda no sul de Kelly County tomada por dezenas de gatos! Catalogue o raro Patriot Cat, pegue a carta Chico Bonez nos fundos e ~$656 na sala.',dEn:'Farmhouse in South Kelly County overrun by dozens of cats! Catalog the rare Patriot Cat, grab the Chico Bonez card in the backyard, and loot ~$656 inside.',ph:'pin-cat',kw:'cat lady gato gatos patriot chico bonez fazenda'},
-  {id:'whale',c:'sec',ic:'sec',col:'#06b6d4',x:.35202,y:.48201,t:'Baleia Explosiva (Encalhada)',tEn:'Exploding Beached Whale',cat:'Segredo & Easter Egg',catEn:'Secret & Easter Egg',r:'Port Gellhorn',d:'Baleia gigante na praia a sudoeste do Gellhorn Raceway! Ao se aproximar ou atirar, ela explode revelando pacotes, uma arma e até uma cadeira de rodas.',dEn:'Giant beached whale SW of Gellhorn Raceway! Approaching or shooting it makes it burst open, revealing drug packages, a weapon, and even a wheelchair.',kw:'baleia whale explosiva exploding'},
-  {id:'a',c:'gar',ic:'garage',col:'#22c55e',x:.6318,y:.4835,t:'Apartamentos Bayside (Unid. 201)',tEn:'Bayside Apartments (Unit 201)',cat:'Casas Seguras',catEn:'Safehouses',r:'Vice City',d:'Casa segura do Capítulo 3. Colete as 2 revistas do apartamento e resolva o notebook da Vanessa (Muffins → Queen → 15) para liberar a senha da garagem dela.',dEn:'Chapter 3 safehouse. Grab the 2 magazines inside and unlock Vanessa\'s laptop (Muffins → Queen → 15) to reveal her garage PIN.',ph:'guide-vanessa'},
-  {id:'b',c:'gar',ic:'garage',col:'#3b82f6',x:.60603,y:.48542,t:'Garagem Del Rio Boulevard (Vanessa)',tEn:'Del Rio Blvd Garage (Vanessa)',cat:'Garagens',catEn:'Garages',r:'Vice City',d:'A porta só aceita a senha 92665 depois que você destrava o laptop da Vanessa. Dentro: o Pfister Vanessa\'s Growler, carro único.',dEn:'The keypad only accepts 92665 after unlocking Vanessa\'s laptop. Inside: the unique Pfister Vanessa\'s Growler.',ph:'guide-vanessa',code:'92665'},
-  {id:'c',c:'col',ic:'card',col:'#f43f5e',x:.61829,y:.49156,t:'Realeza Urbana (Jack of Hearts)',tEn:'Urban Royalty (Jack of Hearts)',cat:'Colecionáveis: Cartas',catEn:'Collectibles: Cards',r:'Vice City',d:'Carta colecionável escondida no clube Jack of Hearts. Parte das 480 cartas da meta de 100%.',dEn:'Collectible card hidden at the Jack of Hearts club. Part of the 480 cards toward 100%.',kw:'carta card jack hearts'},
-  {id:'d',c:'veh',ic:'car',col:'#a855f7',x:.61446,y:.4721,t:'Charred Toros',tEn:'Charred Toros',cat:'Veículo Especial',catEn:'Standout Vehicle',r:'Vice City',d:'Variante única e carbonizada do Pegassi Toros, estacionada em Vice City.',dEn:'Unique scorched Pegassi Toros variant parked in Vice City.',ph:'pin-toros'},
-  {id:'e',c:'veh',ic:'car',col:'#a855f7',x:.58793,y:.59625,t:'Bloodbath Phoenix',tEn:'Bloodbath Phoenix',cat:'Veículo Especial',catEn:'Standout Vehicle',r:'Vice City',d:'Veículo especial raro. Aparece na lista de destaques do app com foto e local exato.',dEn:'Rare standout vehicle featured in the app with photo and exact location.',ph:'pin-phoenix'},
-  {id:'f',c:'veh',ic:'car',col:'#a855f7',x:.544,y:.6808,t:'Bravado Gauntlet Hellfire',tEn:'Bravado Gauntlet Hellfire',cat:'Veículo Especial',catEn:'Standout Vehicle',r:'Grassrivers',d:'Alvo da lista de exportações do Randy: no canto sudoeste do pátio do ferro-velho.',dEn:'Randy export list target parked in the SW corner of the scrapyard.'},
-  {id:'g',c:'op',ic:'op',col:'#ec4899',x:.38589,y:.4108,t:'Boliche Kingpin',tEn:'Kingpin Bowling',cat:'Operação: Kolt Associates',catEn:'Operation: Kolt Associates',r:'Port Gellhorn',d:'Um dos saques mais completos de Port Gellhorn: escopeta única Gutterball Moreland 850, relógio Crowex Octane "Orca" e um cofre com dinheiro.',dEn:'One of Port Gellhorn\'s richest raids: unique Gutterball Moreland 850 shotgun, Crowex Octane "Orca" watch, and a cash safe.'},
-  {id:'h',c:'saf',ic:'safe',col:'#14b8a6',x:.3867,y:.41041,t:'Cofre — Boliche Kingpin',tEn:'Safe — Kingpin Bowling',cat:'Cofre com senha',catEn:'Keypad Safe',r:'Port Gellhorn',d:'Arma sobre a mesa de sinuca; relógio na sala dos fundos.',dEn:'Weapon on the pool table; watch in the back office.',code:'0300'},
-  {id:'i',c:'gar',ic:'garage',col:'#3b82f6',x:.5112,y:.2019,t:'Garagem Secreta de Alift',tEn:'Alift Secret Garage',cat:'Garagens',catEn:'Garages',r:'Mount Kalaga',d:'Garagem escondida no parque, marcada por uma cadeira e uma fogueira. Uma das mais difíceis de achar.',dEn:'Hidden garage inside the park, marked by a chair and campfire. One of the hardest to spot.',ph:'guide-alift'},
-  {id:'j',c:'col',ic:'star',col:'#f59e0b',x:.42949,y:.39837,t:'Obra no Motel Starlet',tEn:'Starlet Motel Construction',cat:'Saltos Acrobáticos',catEn:'Stunt Jumps',r:'Port Gellhorn',d:'Salto acrobático perto do Starlet Motel, onde começa o Capítulo 2.',dEn:'Stunt jump near the Starlet Motel, where Chapter 2 begins.'}
+  {id:'mush',c:'sec',ic:'sec',col:'#f59e0b',x:.5912,y:.2568,t:'Labirinto dos Cogumelos (+Estamina)',tEn:'Mushroom Trip / Mind Maze (+Stamina)',cat:'Segredo & Easter Egg',catEn:'Secret & Easter Egg',badge:'⚡ +Estamina Permanente',badgeEn:'⚡ +Permanent Stamina',r:'Mount Kalaga',d:'Na margem sudeste do Lago Tallaloko (perto da operação M7), entre no contêiner laranja aberto e coma a caixa "???".',dEn:'On the SE shore of Lake Tallaloko (near the M7 op), step inside the open orange container and eat the "???" box.',tip:'Sobreviva ao labirinto (~5 min) para ganhar +Estamina máxima PERMANENTE com Jason e Lucia.',tipEn:'Finish the ~5-min hallucination maze to earn PERMANENT max Stamina for both Jason & Lucia.',ph:'pin-mushrooms',kw:'cogu cogumelo cogumelos mushroom mind maze labirinto estamina stamina tallaloko'},
+  {id:'bunker',c:'saf',ic:'safe',col:'#06b6d4',x:.65126,y:.32627,t:'Bunker de Sharktooth Island',tEn:'Sharktooth Island Bunker',cat:'Bunker Presidencial',catEn:'Presidential Bunker',badge:'🔑 Senha 010317',badgeEn:'🔑 PIN 010317',r:'Ambrosia',d:'Bunker secreto da Guerra Fria escondido na ilha Sharktooth. A entrada exige senha no teclado numérico da escotilha.',dEn:'Secret Cold War bunker hidden on Sharktooth Island. Entry requires a keypad code on the hatch.',tip:'Dentro da sala de controle há também um cofre com a senha 2975 e documentos da lore.',tipEn:'Inside the control room you\'ll also find a safe (code 2975) and lore documents.',ph:'pin-bunker-russo',code:'010317',kw:'bunker sharktooth guerra fria cold war russo senha 010317 2975'},
+  {id:'rhino',c:'veh',ic:'car',col:'#10b981',x:.35163,y:.83274,t:'Tanque Rhino — Mile Zero Air Station',tEn:'Rhino Tank — Mile Zero Air Station',cat:'Veículo Militar',catEn:'Military Vehicle',badge:'🏆 Troféu',badgeEn:'🏆 Trophy',r:'Leonida Keys',d:'Base aérea militar em Leonida Keys onde fica o tanque blindado Rhino. Roubar o tanque libera o troféu "Tanquinho Invejável" (Challenging Tank).',dEn:'Military air station in Leonida Keys housing the armored Rhino tank. Stealing it unlocks the "Challenging Tank" trophy.',tip:'Use a cerca sul da pista para entrar rápido e prepare um helicóptero ou carro blindado pra fuga.',tipEn:'Approach via the south runway fence for a quick entry, and plan an escape route before alerting 5 stars.',ph:'pin-rhino',kw:'rhino tanque tank militar mile zero base aerea trofeu'},
+  {id:'g',c:'saf',ic:'safe',col:'#14b8a6',x:.3867,y:.41041,t:'Boliche Kingpin (Cofre & Arma)',tEn:'Kingpin Bowling (Safe & Weapon)',cat:'Operação & Cofre',catEn:'Operation & Safe',badge:'🏆 Troféu + Arma Única',badgeEn:'🏆 Trophy + Unique Gun',r:'Port Gellhorn',d:'Um dos saques mais completos de Port Gellhorn: escopeta única Gutterball Moreland 850, relógio Crowex "Orca" e cofre com dinheiro.',dEn:'One of Port Gellhorn\'s richest raids: unique Gutterball Moreland 850 shotgun, Crowex "Orca" watch, and cash safe.',tip:'Escopeta em cima da mesa de sinuca; relógio na sala dos fundos. Fazer tudo aqui libera "Bora pro Boliche"!',tipEn:'Shotgun sits on the pool table; watch is in the back room. Clearing it unlocks "Let\'s Go Bowling"!',ph:'shot-safe',code:'0300',kw:'boliche kingpin cofre 0300 gutterball moreland relogio orca bowling'},
+  {id:'officer',c:'col',ic:'card',col:'#f43f5e',x:.38622,y:.39575,t:'Carta Officer XXX (Delights)',tEn:'Officer XXX Card (Delights)',cat:'Carta Colecionável',catEn:'Collectible Card',badge:'⚠ Única Perdível',badgeEn:'⚠ Only Missable Card',r:'Port Gellhorn',d:'A única carta realmente perdível de GTA 6 (conjunto Delights Dancers), ligada a uma escolha da história no Capítulo 2.',dEn:'The only truly missable card in GTA 6 (Delights Dancers set), tied to a Chapter 2 story choice.',tip:'Em "Afternoon Delight" (Cap. 2), aceite subir ao palco com o Jason. No Cap. 3, pegue a carta no balcão do banheiro.',tipEn:'During "Afternoon Delight" (Ch. 2), agree to go onstage with Jason. In Ch. 3, grab the card on the bathroom counter.',ph:'cards-delights',kw:'carta officer xxx delights cabaret perdível missable afternoon delight'},
+  {id:'b',c:'gar',ic:'garage',col:'#3b82f6',x:.60603,y:.48542,t:'Garagem Del Rio Blvd (Vanessa)',tEn:'Del Rio Blvd Garage (Vanessa)',cat:'Garagens',catEn:'Garages',badge:'🔑 Senha 92665',badgeEn:'🔑 PIN 92665',r:'Vice City',d:'Garagem trancada que guarda o carro único Pfister Vanessa\'s Growler. A senha não funciona se você for direto sem o passo anterior.',dEn:'Locked garage holding the unique Pfister Vanessa\'s Growler. The keypad rejects the PIN until you unlock the clue.',tip:'Antes, destrave o laptop da Vanessa no Apartamento Bayside 201 com: Muffins → Queen → 15.',tipEn:'First unlock Vanessa\'s laptop in Bayside Unit 201 using: Muffins → Queen → 15.',ph:'guide-vanessa',code:'92665',kw:'vanessa garagem 92665 del rio growler laptop muffins queen'},
+  {id:'clown',c:'sec',ic:'sec',col:'#ef4444',x:.69670,y:.52080,t:'Elevador do Palhaço Assassino (IT)',tEn:'Killer Clown Elevator (IT)',cat:'Easter Egg',catEn:'Easter Egg',badge:'🤡 Encontro Secreto',badgeEn:'🤡 Secret Encounter',r:'Vice Beach',d:'Referência macabra a IT: o elevador abre revelando um palhaço perturbador em plena Vice Beach.',dEn:'Creepy IT movie reference: the elevator doors slide open to reveal a killer clown in Vice Beach.',tip:'Vá à noite para o efeito completo e esteja pronto com a câmera ou arma equipada.',tipEn:'Visit at night for the full vibe and keep your camera or a weapon ready.',ph:'pin-clown',kw:'palhaco clown it elevador elevator terror vice beach'},
+  {id:'witch',c:'sec',ic:'sec',col:'#8b5cf6',x:.45389,y:.62526,t:'Bruxa do Pântano (Swamp Witch)',tEn:'Swamp Witch Shack',cat:'Mistério',catEn:'Mystery',badge:'🧙 Segredo Oculto',badgeEn:'🧙 Hidden Secret',r:'Grassrivers',d:'Cabana bizarra escondida no fundo dos pântanos de Grassrivers, parte da cadeia de mistérios sombrios da região.',dEn:'Eerie shack tucked deep inside the Grassrivers swamp, part of the region\'s dark mystery chain.',tip:'Use um aerobarco (airboat) pelos canais estreitos para chegar sem atolar.',tipEn:'Take an airboat through the narrow swamp channels to reach it smoothly.',ph:'pin-witch',kw:'bruxa witch pantano swamp grassrivers cabana misterio'},
+  {id:'cats',c:'sec',ic:'sec',col:'#a855f7',x:.4173,y:.4974,t:'Casa dos Gatos (Cat Lady House)',tEn:'Cat Farmhouse (Cat Lady House)',cat:'Segredo & Easter Egg',catEn:'Secret & Easter Egg',badge:'🐱 Raro + Carta + $656',badgeEn:'🐱 Rare + Card + $656',r:'Port Gellhorn',d:'Fazenda no sul de Kelly County tomada por dezenas de gatos — ótimo spot para completar fauna e cartas de uma vez.',dEn:'South Kelly County farmhouse overrun by dozens of cats — great spot to knock out wildlife & a card at once.',tip:'Catalogue o raro Patriot Cat, pegue a carta Chico Bonez nos fundos e colete ~$656 na sala.',tipEn:'Scan the rare Patriot Cat, pick up the Chico Bonez card out back, and loot ~$656 inside.',ph:'pin-cat',kw:'cat lady gato gatos patriot chico bonez fazenda'},
+  {id:'scuba',c:'col',ic:'star',col:'#0ea5e9',x:.35784,y:.64666,t:'Mergulho & Tesouros (Bobcat)',tEn:'Scuba & Treasures (Bobcat)',cat:'Subaquático',catEn:'Underwater',badge:'🤿 Meta 100%',badgeEn:'🤿 100% Goal',r:'Grassrivers',d:'Ponto subaquático com naufrágio e itens raros. Existem 33 descobertas subaquáticas exigidas para o 100% do jogo.',dEn:'Underwater dive spot with wreckage and rare loot. All 33 underwater discoveries count toward 100% completion.',tip:'Leve equipamento de mergulho + detector de metal para achar dobrões e baús enterrados na areia.',tipEn:'Bring scuba gear + metal detector to uncover buried doubloons and chests.',ph:'pin-scuba',kw:'mergulho scuba underwater tesouro bobcat dobrao 33'},
+  {id:'i',c:'gar',ic:'garage',col:'#3b82f6',x:.5112,y:.2019,t:'Garagem Secreta de Alift',tEn:'Alift Secret Garage',cat:'Garagens',catEn:'Garages',badge:'🏠 Não aparece no jogo',badgeEn:'🏠 Unmarked In-Game',r:'Mount Kalaga',d:'Garagem escondida no parque nacional que não aparece no mapa oficial do jogo — uma das mais difíceis de localizar.',dEn:'Hidden garage inside the national park that never shows up on the in-game map.',tip:'Procure uma cadeira ao lado de uma fogueira na trilha; a entrada da garagem fica bem ali.',tipEn:'Look for a chair beside a campfire along the trail — the garage entrance is right nearby.',ph:'guide-alift',kw:'alift garagem secreta hidden garage mount kalaga fogueira'},
+  {id:'a',c:'gar',ic:'garage',col:'#22c55e',x:.6318,y:.4835,t:'Apartamentos Bayside (Unid. 201)',tEn:'Bayside Apartments (Unit 201)',cat:'Casas Seguras',catEn:'Safehouses',badge:'🏠 Casa Segura Cap. 3',badgeEn:'🏠 Ch. 3 Safehouse',r:'Vice City',d:'Casa segura do Capítulo 3. Ponto-chave para liberar a senha da garagem da Vanessa e pegar colecionáveis internos.',dEn:'Chapter 3 safehouse. Key stop to unlock Vanessa\'s garage PIN and grab indoor collectibles.',tip:'Colete as 2 revistas no apartamento antes de avançar e destrave o notebook (Muffins → Queen → 15).',tipEn:'Grab both magazines inside and unlock the laptop (Muffins → Queen → 15).',ph:'guide-vanessa',kw:'bayside 201 casa segura safehouse vice city cap 3'},
+  {id:'d',c:'veh',ic:'car',col:'#a855f7',x:.61446,y:.4721,t:'Charred Toros',tEn:'Charred Toros',cat:'Veículo Especial',catEn:'Standout Vehicle',badge:'🚗 Variante Única',badgeEn:'🚗 Unique Variant',r:'Vice City',d:'Variante única e carbonizada do Pegassi Toros estacionada em Vice City.',dEn:'Unique scorched variant of the Pegassi Toros parked in Vice City.',tip:'Ótimo para colecionar na garagem — aparece também na Wiki de Veículos com todas as notas.',tipEn:'Great garage collectible — also listed in the Vehicle Wiki with full stats.',ph:'pin-toros',kw:'charred toros pegassi carro unico'},
+  {id:'e',c:'veh',ic:'car',col:'#a855f7',x:.58793,y:.59625,t:'Bloodbath Phoenix',tEn:'Bloodbath Phoenix',cat:'Veículo Especial',catEn:'Standout Vehicle',badge:'🚗 Variante Única',badgeEn:'🚗 Unique Variant',r:'Vice City',d:'Versão especial raríssima do Phoenix encontrada apenas em um ponto específico de Vice City.',dEn:'Ultra-rare special Phoenix edition found at a single spot in Vice City.',tip:'Salve na garagem registrada assim que pegar para não perder o veículo único.',tipEn:'Park it in a registered garage right away so you don\'t lose this unique ride.',ph:'pin-phoenix',kw:'bloodbath phoenix carro raro unico'},
+  {id:'barbie',c:'veh',ic:'car',col:'#ec4899',x:.67892,y:.399,t:'Carro da Barbie — Devanity Rosa',tEn:'Barbie Car — Cotton Candy Devanity',cat:'Veículo Especial',catEn:'Standout Vehicle',badge:'🚗 Referência Pop',badgeEn:'🚗 Pop Reference',r:'Ambrosia',d:'Na garagem da famosa Mansão Rosa cheia de flamingos ("Barbie House") em Waning Sands: \'59 Albany Devanity rosa-algodão-doce.',dEn:'Inside the famous flamingo-filled pink mansion ("Barbie House") in Waning Sands: pink \'59 Albany Devanity.',tip:'Está trancado e com alarme — use o Slim Jim para abrir em silêncio.',tipEn:'Locked & alarmed — use a Slim Jim to unlock it quietly.',kw:'barbie rosa flamingos devanity carro da barbie pink'},
+  {id:'brian',c:'veh',ic:'car',col:'#22c55e',x:.6682,y:.4910,t:'Carro do Brian — Penumbra FF',tEn:'Brian\'s Car — Penumbra FF',cat:'Veículo Especial',catEn:'Standout Vehicle',badge:'🚗 Velozes & Furiosos',badgeEn:'🚗 Fast & Furious',r:'Vice Beach',d:'\'97 Maibatsu Penumbra FF verde-limão e azul com placa "HAD YOU" — homenagem ao Eclipse do Brian O\'Conner na Neptune Circle.',dEn:'Lime-green & blue \'97 Maibatsu Penumbra FF with "HAD YOU" plate — tribute to Brian O\'Conner\'s Eclipse on Neptune Circle.',tip:'Busque "brian" ou "paul walker" no app para achar direto no mapa.',tipEn:'Search "brian" or "paul walker" inside the app to jump straight to it.',kw:'brian paul walker velozes furiosos eclipse fast furious had you carro do brian'}
 ];
 
+const SPOT_IDS=['mush','bunker','rhino','g','officer','clown'];
 const RL=[['Leonida Keys',.54371,.77601],['Port Gellhorn',.38132,.38022],['Vice City',.61845,.55758],['Ambrosia',.52977,.38294],['Grassrivers',.49932,.72192],['Mount Kalaga',.50048,.27249],['Vice Beach',.70091,.5055]];
-const ROUTE=['a','b','c','d','e'];
+const ROUTE=['a','b','d','e','clown'];
 const stage=$('#stage'),world=$('#world'),layer=$('#layer'),S=2048;
 let sc=.5,tx=0,ty=0,min=.3,openPin=null;
 
-function clamp(){const w=stage.clientWidth,h=stage.clientHeight;min=Math.max(w,h)/S*0.9;sc=Math.max(min,Math.min(2.2,sc));const mw=S*sc;tx=mw<=w?(w-mw)/2:Math.min(0,Math.max(w-mw,tx));const mh=S*sc;ty=mh<=h?(h-mh)/2:Math.min(0,Math.max(h-mh,ty))}
-function apply(){clamp();world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;world.style.setProperty('--inv',(0.8/sc).toFixed(3))}
-function focus(x,y,z){sc=z;const w=stage.clientWidth,h=stage.clientHeight;tx=w/2-x*S*sc;ty=h/2-y*S*sc-40;world.style.transition='transform .6s';apply();setTimeout(()=>world.style.transition='',650)}
+function clamp(){const w=stage.clientWidth,h=stage.clientHeight;min=Math.max(w/S,h/S);sc=Math.max(min,Math.min(2.2,sc));const mw=S*sc;tx=mw<=w?(w-mw)/2:Math.min(0,Math.max(w-mw,tx));const mh=S*sc;ty=mh<=h?(h-mh)/2:Math.min(0,Math.max(h-mh,ty))}
+function apply(){clamp();world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;world.style.setProperty('--inv',(0.85/sc).toFixed(3))}
+function focus(x,y,z){sc=z;const w=stage.clientWidth,h=stage.clientHeight;tx=w/2-x*S*sc;ty=h/2-y*S*sc-70;world.style.transition='transform .55s';apply();setTimeout(()=>world.style.transition='',600)}
 
 RL.forEach(([n,x,y])=>{const e=document.createElement('div');e.className='rl';e.textContent=n;e.style.left=x*100+'%';e.style.top=y*100+'%';layer.appendChild(e)});
 P.forEach(p=>{const e=document.createElement('div');e.className='pin';e.id='p'+p.id;e.style.cssText=`left:${p.x*100}%;top:${p.y*100}%;background:${p.col}`;e.innerHTML=`<svg viewBox="0 0 24 24">${I[p.ic]}</svg><span class="n"></span>`;e.onclick=ev=>{ev.stopPropagation();openSheet(p)};layer.appendChild(e);p.el=e});
+
+function renderSpotCards(){
+  const grid=$('#spotGrid');
+  if(!grid)return;
+  grid.innerHTML=SPOT_IDS.map(id=>{
+    const p=P.find(x=>x.id===id);
+    if(!p)return'';
+    const isOn=openPin&&openPin.id===p.id;
+    const imgSrc=p.ph?`./assets/${p.ph}.webp`:'./assets/icon.png';
+    return `<button type="button" class="spot${isOn?' on':''}" data-spot="${p.id}">
+      <img src="${imgSrc}" alt="${t(p.t,p.tEn)}">
+      <div class="si"><span class="sb">${t(p.badge,p.badgeEn)}</span><b>${t(p.t,p.tEn)}</b><small>📍 ${p.r}</small></div>
+    </button>`;
+  }).join('');
+  $$('#spotGrid .spot').forEach(b=>b.onclick=()=>{
+    const p=P.find(x=>x.id===b.dataset.spot);
+    if(p){cat='all';$('#q').value='';renderPills();filt();openSheet(p)}
+  });
+}
 
 let cat='all';
 function renderPills(){
@@ -441,22 +504,33 @@ function openSheet(p){
   openPin=p;
   $$('.pin').forEach(x=>x.classList.remove('on'));p.el.classList.add('on');
   $('#sc').textContent=t(p.cat,p.catEn);
+  const badge=$('#sbadge');
+  if(p.badge){badge.textContent=t(p.badge,p.badgeEn);badge.style.display='inline-block'}else badge.style.display='none';
   $('#st').textContent=t(p.t,p.tEn);
   $('#sr').textContent='📍 '+p.r;
   $('#sd').textContent=t(p.d,p.dEn);
-  const im=$('#sp');if(p.ph){im.src='./assets/'+p.ph+'.webp';im.style.display='block'}else im.style.display='none';
+  const im=$('#sp');if(p.ph){im.src='./assets/'+p.ph+'.webp';im.alt=t(p.t,p.tEn);im.style.display='block'}else im.style.display='none';
+  const stip=$('#stip');stip.innerHTML='';
+  if(p.tip){
+    const tb=document.createElement('div');tb.className='tipbox';
+    const bl=document.createElement('b');bl.textContent=t('💡 Dica útil','💡 Useful tip');
+    tb.appendChild(bl);
+    tb.appendChild(document.createTextNode(t(p.tip,p.tipEn)));
+    stip.appendChild(tb);
+  }
   const scode=$('#scode');scode.innerHTML='';
   if(p.code){
     const div=document.createElement('div');div.className='code';
     const b=document.createElement('b');b.textContent=p.code;
     div.appendChild(b);
-    div.appendChild(document.createTextNode(t('Senha — o app guarda e permite copiar.','PIN — the app saves and copies it with one tap.')));
+    div.appendChild(document.createTextNode(t('Senha — no app dá pra copiar com 1 toque.','PIN — copy with one tap inside the app.')));
     scode.appendChild(div);
   }
-  $('#sheet').classList.add('open');
-  focus(p.x,p.y,Math.max(sc,1.1));
+  const sh=$('#sheet');sh.scrollTop=0;sh.classList.add('open');
+  renderSpotCards();
+  focus(p.x,p.y,Math.max(sc,1.0));
 }
-$('#sx').onclick=()=>{openPin=null;$('#sheet').classList.remove('open');$$('.pin').forEach(x=>x.classList.remove('on'))};
+$('#sx').onclick=()=>{openPin=null;$('#sheet').classList.remove('open');$$('.pin').forEach(x=>x.classList.remove('on'));renderSpotCards()};
 
 let routeOn=false;
 function updateRouteText(){
@@ -493,7 +567,7 @@ function zoomAt(f,cx,cy){const o=sc;sc=Math.max(min,Math.min(2.2,sc*f));const r=
 $('#bIn').onclick=()=>zoomAt(1.3,stage.clientWidth/2,stage.clientHeight/2);
 $('#bOut').onclick=()=>zoomAt(.77,stage.clientWidth/2,stage.clientHeight/2);
 $('#bReset').onclick=()=>{sc=0;tx=ty=0;apply()};
-sc=0;apply();focus(.6,.5,.95);
+sc=0;apply();focus(.55,.46,.72);
 addEventListener('resize',apply);
 
 // guides carousel
@@ -593,7 +667,7 @@ const PRO_TILES=[
   {ico:'⚔️',pt:'Amigos & Duelo Ao Vivo',en:'Friends & Live Duel',pPt:'Compare troféus, 18 conjuntos de cartas e meta 100% via código ',pEn:'Compare trophies, 18 card sets & 100% goal via code ',code:'LEO-XXXXX'},
   {ico:'🔐',pt:'Backup na Nuvem (AES-256)',en:'Cloud Backup (AES-256)',pPt:'Sem criar conta: criptografia no aparelho com código de recuperação ',pEn:'Zero login: client-side encryption with recovery code ',code:'LEO-XXXXX-XXXXX'},
   {ico:'🧭',pt:'Rotas GPS por Link',en:'Shareable GPS Routes',pPt:'Monte até 25 paradas e mande direto pro mapa do amigo via link ',pEn:'Build up to 25 stops and send straight to a friend\'s map via ',code:'r.html'},
-  {ico:'📸',pt:'Leitor de Print Offline (OCR)',en:'Offline OCR Scanner',pPt:'Leia prints de troféus e missões do console 100% no aparelho, sem enviar fotos.',pEn:'Scan console trophy & mission screenshots 100% on-device — zero uploads.',code:''}
+  {ico:'📸',pt:'Leitor de Print Offline (OCR)',en:'Offline OCR Scanner',pPt:'Leia até 10 prints de troféus e missões de uma vez, 100% no aparelho e sem enviar fotos.',pEn:'Scan up to 10 trophy & mission screenshots at once, 100% on-device — zero uploads.',code:''}
 ];
 let di=0;
 function renderDuel(){
@@ -651,8 +725,8 @@ function syncLang(){
     'LeonidaGPS — Mapa Offline, Cartas, Duelo VS & Guia para GTA 6',
     'LeonidaGPS — Offline Map, Cards, VS Duel & Guide for GTA 6'
   );
-  $('#q').placeholder=t('Buscar em Leonida (ex: barbie, brian, baleia)...','Search Leonida (e.g. barbie, brian, whale)...');
-  $('#gchip').innerHTML=t('Guia &amp; Wiki<small>História · Platina · Mistérios</small>','Guide &amp; Wiki<small>Story · Platinum · Mysteries</small>');
+  $('#q').placeholder=t('Buscar em Leonida...','Search Leonida...');
+  $('#gchip').innerHTML=t('Guia &amp; Wiki<small>História · Platina</small>','Guide &amp; Wiki<small>Story · Platinum</small>');
   $('#footCopy').textContent=t(
     'LeonidaGPS é um app não oficial de fãs, não afiliado à Rockstar Games ou Take-Two. GTA é marca de seus respectivos donos.',
     'LeonidaGPS is an unofficial fan companion app, not affiliated with Rockstar Games or Take-Two. GTA is a trademark of its respective owners.'
@@ -661,6 +735,7 @@ function syncLang(){
   $('#gp').setAttribute('aria-label',t('Anterior','Previous'));
   $('#gx').setAttribute('aria-label',t('Próximo','Next'));
   renderPills();
+  renderSpotCards();
   updateDayText();
   updateRouteText();
   if(openPin)openSheet(openPin);
