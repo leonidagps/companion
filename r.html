@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rota compartilhada — LeonidaGPS</title>
+  <meta name="theme-color" content="#080414" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <meta property="og:title" content="Rota compartilhada — LeonidaGPS" />
+  <meta property="og:description" content="Toque para abrir a rota inteira traçada no mapa interativo offline do LeonidaGPS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080414; --text:#f7f4ff; --muted:#b8abdb; --cyan:#00e5d4; --pink:#ff2e88; --orange:#ff7a45; --border:rgba(255,255,255,.14); }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(ellipse 70% 55% at 15% 85%,rgba(0,229,212,.24),transparent 65%),radial-gradient(ellipse 70% 55% at 85% 15%,rgba(255,46,136,.24),transparent 65%),var(--bg)}
+    .card{position:relative;width:100%;max-width:440px;background:linear-gradient(155deg,rgba(28,15,58,.92),rgba(14,7,32,.96));border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:28px 24px 24px;text-align:center;backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+    .card::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent)}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .brand{display:flex;align-items:center;gap:8px;font-family:"Outfit",sans-serif;font-weight:900;font-size:15px}
+    .brand img{width:28px;height:28px;border-radius:8px}
+    .lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px;background:rgba(255,255,255,.04)}
+    .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:rgba(0,229,212,.2);color:var(--cyan)}
+    .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(0,229,212,.14);border:1px solid rgba(0,229,212,.45);color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:8px 0}
+    h1{font-family:"Outfit",sans-serif;font-size:26px;line-height:1.18;margin:4px 0}
+    .sub{color:var(--muted);font-size:14px;margin:8px 0 18px}
+    .hero{background:rgba(8,4,20,.65);border:1px solid rgba(0,229,212,.35);border-radius:20px;padding:20px 14px;margin-bottom:18px}
+    .count{font-family:"Outfit",sans-serif;font-size:58px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;color:transparent}
+    .count-lbl{font-size:12px;letter-spacing:.14em;color:var(--cyan);font-weight:800;text-transform:uppercase;margin-top:6px}
+    .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;border-radius:16px;font:inherit;font-size:15px;font-weight:800;text-decoration:none;border:0;cursor:pointer;margin-top:8px}
+    .btn.pri{color:#080414;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 10px 26px rgba(0,229,212,.28)}
+    .btn.sec{color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--border)}
+    .foot{margin-top:16px;font-size:11px;color:var(--muted)}
+    .foot a{color:var(--cyan);text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="brand"><img src="./assets/icon.png" alt="LeonidaGPS" /><span>LeonidaGPS</span></div>
+      <div class="lang">
+        <button id="bPt" class="on" type="button">PT</button>
+        <button id="bEn" type="button">EN</button>
+      </div>
+    </div>
+
+    <div class="badge" id="badge">ROTA GPS</div>
+    <h1 id="title">Rota em Leonida</h1>
+    <p class="sub" id="subtitle">Abra no LeonidaGPS para seguir todos os pontos traçados em ordem no mapa offline.</p>
+
+    <section class="hero">
+      <div class="count" id="count">—</div>
+      <div class="count-lbl" id="countLbl">PARADAS NA ROTA</div>
+    </section>
+
+    <a class="btn pri" id="openBtn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Abrir rota no LeonidaGPS</a>
+    <a class="btn sec" id="playBtn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Baixar grátis na Google Play</a>
+
+    <div class="foot">
+      <span id="disc">App não oficial de fãs · </span><a href="./privacy_policy.html" id="priv">Privacidade</a>
+    </div>
+  </main>
+
+  <script>
+    const PLAY = 'https://play.google.com/store/apps/details?id=br.com.goes.leonidamap';
+    const d = (new URLSearchParams(location.search).get('d') || '').trim();
+    let lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    let route = null;
+
+    function decodeB64Url(s) {
+      const pad = s.length % 4 ? '='.repeat(4 - (s.length % 4)) : '';
+      const b64 = s.replace(/-/g, '+').replace(/_/g, '/') + pad;
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    if (d && d.length <= 2000) {
+      try {
+        const raw = decodeB64Url(d);
+        const firstPipe = raw.indexOf('|');
+        const secondPipe = raw.indexOf('|', firstPipe + 1);
+        if (firstPipe > 0 && secondPipe > firstPipe && raw.slice(0, firstPipe) === 'v1') {
+          const title = raw.slice(firstPipe + 1, secondPipe).trim().slice(0, 60) || 'Rota em Leonida';
+          const ids = raw.slice(secondPipe + 1).split(',').map(x => x.trim()).filter(x => x.length > 0 && x.length <= 80).slice(0, 25);
+          if (ids.length > 0) {
+            route = { title, count: ids.length };
+          }
+        }
+      } catch (_) {}
+    }
+
+    function render() {
+      const pt = lang === 'pt';
+      document.documentElement.lang = pt ? 'pt-BR' : 'en';
+      document.getElementById('bPt').classList.toggle('on', pt);
+      document.getElementById('bEn').classList.toggle('on', !pt);
+      document.getElementById('badge').textContent = pt ? 'ROTA GPS' : 'GPS ROUTE';
+      document.getElementById('countLbl').textContent = pt ? 'PARADAS NA ROTA' : 'ROUTE STOPS';
+      document.getElementById('openBtn').textContent = pt ? 'Abrir rota no LeonidaGPS' : 'Open route in LeonidaGPS';
+      document.getElementById('playBtn').textContent = pt ? 'Baixar grátis na Google Play' : 'Get it free on Google Play';
+      document.getElementById('disc').textContent = pt ? 'App não oficial de fãs · ' : 'Unofficial fan app · ';
+      document.getElementById('priv').textContent = pt ? 'Privacidade' : 'Privacy';
+
+      if (route) {
+        document.getElementById('title').textContent = route.title;
+        document.getElementById('count').textContent = String(route.count);
+        document.getElementById('subtitle').textContent = pt
+          ? 'Abra no LeonidaGPS para seguir a linha GPS traçada 1 → 2 → 3 no mapa offline.'
+          : 'Open in LeonidaGPS to follow the 1 → 2 → 3 GPS line on the offline map.';
+      } else {
+        document.getElementById('title').textContent = pt ? 'Rota em Leonida' : 'Leonida Route';
+        document.getElementById('count').textContent = 'GPS';
+        document.getElementById('subtitle').textContent = pt
+          ? 'Baixe o LeonidaGPS grátis para criar e compartilhar rotas otimizadas.'
+          : 'Get LeonidaGPS free to build and share optimized routes.';
+      }
+
+      if (d && d.length <= 2000) {
+        document.getElementById('openBtn').href =
+          `intent://r?d=${encodeURIComponent(d)}#Intent;scheme=leonidagps;package=br.com.goes.leonidamap;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
+      }
+    }
+
+    document.getElementById('bPt').onclick = () => { lang = 'pt'; render(); };
+    document.getElementById('bEn').onclick = () => { lang = 'en'; render(); };
+    render();
+  </script>
+</body>
+</html>
