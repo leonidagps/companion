@@ -278,19 +278,26 @@
         <p>O <strong>LeonidaGPS</strong> (pacote <code>br.com.goes.leonidamap</code>) é um app companheiro não oficial feito por fãs para GTA 6. Seu progresso no mapa, marcadores encontrados, favoritos, pinos personalizados, notas pessoais, perfil de console (PS5 / Xbox / PC) e Gamertag/PSN ID ficam armazenados <strong>exclusivamente no seu dispositivo</strong>, sem exigir conta nem login.</p>
       </div>
       <div class="section">
-        <h2>2. Google Firebase (estabilidade e análise)</h2>
-        <p>Usamos serviços gratuitos do Google Firebase (<strong>Crashlytics</strong>, <strong>Analytics</strong> e <strong>Remote Config</strong>) para corrigir falhas rapidamente e entender quais recursos são mais úteis. Podem ser coletados automaticamente e criptografados em trânsito: relatórios de falha (crash logs), modelo do aparelho, versão do Android, idioma/console selecionado, eventos agregados de interação (ex.: abrir guia, usar compartilhamento) e identificador de instalação do Firebase. <strong>Nunca vendemos dados pessoais</strong> nem fazemos rastreamento publicitário entre apps.</p>
+        <h2>2. Google Firebase (estabilidade, análise e recursos opcionais)</h2>
+        <p>Usamos serviços gratuitos do Google Firebase (<strong>Crashlytics</strong>, <strong>Analytics</strong>, <strong>Remote Config</strong>, e de forma opcional <strong>Authentication Anônima</strong> e <strong>Cloud Firestore</strong>) para corrigir falhas rapidamente, exibir destaques temporários e oferecer os recursos comunitários abaixo. Nenhum e-mail, senha ou nome real é solicitado. Podem ser coletados automaticamente e criptografados em trânsito: relatórios de falha (crash logs), modelo do aparelho, versão do Android, idioma/console selecionado, eventos agregados de interação e identificador anônimo de instalação. <strong>Nunca vendemos dados pessoais</strong> nem fazemos rastreamento publicitário entre apps.</p>
+      </div>
+      <div class="section cyan">
+        <h2>3. Recursos opcionais na nuvem e Leitor de Print (OCR)</h2>
+        <p><strong>Amigos &amp; Duelo:</strong> somente se você abrir ou compartilhar seu código de amigo, seu apelido/Gamertag, console e resumo numérico de progresso são salvos com acesso restrito por código (sem listagem pública).<br>
+        <strong>Backup na Nuvem:</strong> quando acionado manualmente, seu save é compactado e criptografado (AES-256-GCM) no aparelho usando seu código de resgate antes do envio.<br>
+        <strong>Reportar erro / Sugerir segredo:</strong> envia apenas a coordenada e a mensagem escrita por você.<br>
+        <strong>Leitor de Print / Foto (OCR):</strong> o reconhecimento de texto (Google ML Kit) roda <strong>100% offline no dispositivo</strong> — nenhuma imagem é enviada a servidores.</p>
       </div>
       <div class="section pink">
-        <h2>3. Detecção de captura de tela (Android 14+)</h2>
+        <h2>4. Detecção de captura de tela (Android 14+)</h2>
         <p>Utilizamos a permissão padrão <code>DETECT_SCREEN_CAPTURE</code> exclusivamente para saber que o sistema disparou uma captura dentro do app e sugerir nossos cards prontos de compartilhamento. O LeonidaGPS <strong>nunca lê, acessa, armazena ou envia</strong> suas capturas de tela ou fotos da galeria.</p>
       </div>
       <div class="section gold">
-        <h2>4. Compartilhamento, backups e links</h2>
-        <p>Quando você salva ou compartilha uma imagem, link de marcador ou backup em JSON, o arquivo é gerado localmente e enviado apenas ao aplicativo que você escolher (ex.: WhatsApp, Instagram, Drive).</p>
+        <h2>5. Compartilhamento, backups locais e links</h2>
+        <p>Quando você salva ou compartilha uma imagem, link de marcador/rota ou backup em JSON, o conteúdo é gerado localmente e enviado apenas ao aplicativo que você escolher (ex.: WhatsApp, Instagram, Drive).</p>
       </div>
       <div class="section">
-        <h2>5. Aviso legal e contato</h2>
+        <h2>6. Aviso legal e contato</h2>
         <p>Aplicativo independente feito por fãs, sem vínculo, patrocínio ou endosso da Rockstar Games ou Take-Two Interactive. Em caso de dúvidas sobre privacidade ou remoção de informações, escreva para <a href="mailto:support.leonidamap@gmail.com">support.leonidamap@gmail.com</a>.</p>
       </div>
     </main>
@@ -301,19 +308,26 @@
         <p><strong>LeonidaGPS</strong> (package <code>br.com.goes.leonidamap</code>) is an unofficial fan-made companion app for GTA 6. Your map progress, found markers, favorites, custom pins, personal notes, selected console (PS5 / Xbox / PC), and Gamertag/PSN ID are stored <strong>strictly on your device</strong>. No account or sign-in is required.</p>
       </div>
       <div class="section">
-        <h2>2. Google Firebase (stability &amp; analytics)</h2>
-        <p>We use Google Firebase services (<strong>Crashlytics</strong>, <strong>Analytics</strong>, and <strong>Remote Config</strong>) to monitor stability and improve features. Automatically collected data (encrypted in transit) may include crash logs, device model, Android version, app language/console preference, anonymous feature interaction events (e.g., guide opened, share triggered), and Firebase Installation ID. <strong>We never sell personal data</strong> or track you across apps for advertising.</p>
+        <h2>2. Google Firebase (stability, analytics &amp; optional features)</h2>
+        <p>We use Google Firebase services (<strong>Crashlytics</strong>, <strong>Analytics</strong>, <strong>Remote Config</strong>, and optionally <strong>Anonymous Authentication</strong> and <strong>Cloud Firestore</strong>) to monitor stability, display optional highlights, and power the community features below. No email, password, or real name is required. Automatically collected data (encrypted in transit) may include crash logs, device model, Android version, app language/console preference, anonymous interaction events, and Firebase Installation ID. <strong>We never sell personal data</strong> or track you across apps for advertising.</p>
+      </div>
+      <div class="section cyan">
+        <h2>3. Optional cloud features &amp; Screenshot Reader (OCR)</h2>
+        <p><strong>Friends &amp; Duel:</strong> only when you open or share your friend code, your nickname/Gamertag, console, and numeric progress summary are stored with code-based lookup (public listing is disabled).<br>
+        <strong>Cloud Backup:</strong> when triggered manually, your save is compressed and encrypted (AES-256-GCM) on-device with your recovery code before upload.<br>
+        <strong>Report issue / Suggest secret:</strong> sends only the coordinates and message you type.<br>
+        <strong>Screenshot / TV Photo Reader (OCR):</strong> text recognition (Google ML Kit) runs <strong>100% offline on-device</strong> — no image is ever uploaded to any server.</p>
       </div>
       <div class="section pink">
-        <h2>3. Screenshot detection (Android 14+)</h2>
+        <h2>4. Screenshot detection (Android 14+)</h2>
         <p>We use the normal <code>DETECT_SCREEN_CAPTURE</code> permission solely to detect the OS screenshot event and display an optional tip about our share cards. LeonidaGPS <strong>never reads, accesses, stores, or uploads</strong> your screenshots or photo gallery.</p>
       </div>
       <div class="section gold">
-        <h2>4. Sharing, backups &amp; links</h2>
-        <p>When you export or share an image, marker link, or JSON backup, the file is generated locally and sent only to the destination app you explicitly pick (e.g., WhatsApp, Instagram, Drive).</p>
+        <h2>5. Sharing, local backups &amp; links</h2>
+        <p>When you export or share an image, marker/route link, or JSON backup, it is generated locally and sent only to the destination app you explicitly pick (e.g., WhatsApp, Instagram, Drive).</p>
       </div>
       <div class="section">
-        <h2>5. Legal notice &amp; contact</h2>
+        <h2>6. Legal notice &amp; contact</h2>
         <p>Unofficial fan-made companion app, not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. For privacy questions, contact <a href="mailto:support.leonidamap@gmail.com">support.leonidamap@gmail.com</a>.</p>
       </div>
     </main>
