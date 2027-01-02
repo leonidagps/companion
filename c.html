@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duelo em Leonida — LeonidaGPS</title>
+  <meta name="theme-color" content="#080414" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <meta property="og:title" content="Você foi desafiado no LeonidaGPS!" />
+  <meta property="og:description" content="Compare seu progresso de 100%, troféus e conjuntos de cartas em Leonida. Abra no app ou baixe grátis na Google Play." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://leonidagps.github.io/companion/assets/og-banner.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080414; --text:#f7f4ff; --muted:#b8abdb; --cyan:#00e5d4; --pink:#ff2e88; --orange:#ff7a45; --gold:#ffbe3b; --border:rgba(255,255,255,.14); }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(ellipse 70% 55% at 15% 85%,rgba(255,46,136,.26),transparent 65%),radial-gradient(ellipse 70% 55% at 85% 15%,rgba(0,229,212,.22),transparent 65%),var(--bg)}
+    .card{position:relative;width:100%;max-width:440px;background:linear-gradient(155deg,rgba(28,15,58,.92),rgba(14,7,32,.96));border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:28px 24px 24px;text-align:center;backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+    .card::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent)}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .brand{display:flex;align-items:center;gap:8px;font-family:"Outfit",sans-serif;font-weight:900;font-size:15px}
+    .brand img{width:28px;height:28px;border-radius:8px}
+    .lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px;background:rgba(255,255,255,.04)}
+    .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:rgba(0,229,212,.2);color:var(--cyan)}
+    .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,46,136,.16);border:1px solid rgba(255,46,136,.45);color:var(--pink);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 8px}
+    h1{font-family:"Outfit",sans-serif;font-size:26px;line-height:1.15;margin:4px 0}
+    .sub{color:var(--muted);font-size:14px;margin:6px 0 18px}
+    .hero{background:rgba(8,4,20,.65);border:1px solid rgba(0,229,212,.35);border-radius:20px;padding:18px 14px;margin-bottom:14px}
+    .pct{font-family:"Outfit",sans-serif;font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;color:transparent;margin:2px 0}
+    .pct-lbl{font-size:11px;letter-spacing:.14em;color:var(--cyan);font-weight:800;text-transform:uppercase}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 4px}
+    .stat b{display:block;font-family:"Outfit",sans-serif;font-size:16px;color:#fff}
+    .stat small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+    .codebox{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border:1px dashed rgba(0,229,212,.5);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+    .codebox code{font-family:ui-monospace,Consolas,monospace;font-size:18px;font-weight:800;color:var(--cyan);letter-spacing:1.5px}
+    .codebox button{border:1px solid rgba(0,229,212,.5);background:rgba(0,229,212,.14);color:var(--cyan);font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer}
+    .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;border-radius:16px;font:inherit;font-size:15px;font-weight:800;text-decoration:none;border:0;cursor:pointer;margin-top:8px}
+    .btn.pri{color:#080414;background:linear-gradient(90deg,var(--pink),var(--orange));box-shadow:0 10px 26px rgba(255,46,136,.35)}
+    .btn.sec{color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--border)}
+    .foot{margin-top:16px;font-size:11px;color:var(--muted)}
+    .foot a{color:var(--cyan);text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="brand"><img src="./assets/icon.png" alt="LeonidaGPS" /><span>LeonidaGPS</span></div>
+      <div class="lang">
+        <button id="bPt" class="on" type="button">PT</button>
+        <button id="bEn" type="button">EN</button>
+      </div>
+    </div>
+
+    <div class="badge" id="badge">DUELO EM LEONIDA</div>
+    <h1 id="title">Você foi desafiado!</h1>
+    <p class="sub" id="subtitle">Será que você consegue bater esse progresso em GTA 6?</p>
+
+    <section class="hero">
+      <div class="pct" id="pct">—</div>
+      <div class="pct-lbl" id="pctLbl">META DOS 100%</div>
+      <div class="grid">
+        <div class="stat"><b id="sTrophies">—</b><small id="lTrophies">Troféus</small></div>
+        <div class="stat"><b id="sCards">—</b><small id="lCards">Cartas</small></div>
+        <div class="stat"><b id="sMarkers">—</b><small id="lMarkers">Pontos</small></div>
+      </div>
+    </section>
+
+    <div class="codebox" id="codeWrap">
+      <code id="codeTxt">LEO-?????</code>
+      <button id="copyBtn" type="button">Copiar</button>
+    </div>
+
+    <a class="btn pri" id="openBtn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Abrir duelo no LeonidaGPS</a>
+    <a class="btn sec" id="playBtn" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap">Baixar grátis na Google Play</a>
+
+    <div class="foot">
+      <span id="disc">App não oficial de fãs · </span><a href="./privacy_policy.html" id="priv">Privacidade</a>
+    </div>
+  </main>
+
+  <script>
+    const PLAY = 'https://play.google.com/store/apps/details?id=br.com.goes.leonidamap';
+    const qs = new URLSearchParams(location.search);
+    const code = (qs.get('c') || '').trim().toUpperCase();
+    const d = (qs.get('d') || '').trim();
+    let lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    let data = null;
+
+    function decodeB64Url(s) {
+      const pad = s.length % 4 ? '='.repeat(4 - (s.length % 4)) : '';
+      const b64 = s.replace(/-/g, '+').replace(/_/g, '/') + pad;
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    if (d) {
+      try {
+        const parts = decodeB64Url(d).split('|');
+        if (parts.length >= 15 && parts[0] === 'v1') {
+          data = {
+            tag: parts[1] || 'Player',
+            con: parts[2] || 'PS5',
+            pct: Math.max(0, Math.min(1000, parseInt(parts[3], 10) || 0)) / 10,
+            tDone: parseInt(parts[4], 10) || 0,
+            tTot: parseInt(parts[5], 10) || 55,
+            ch: parseInt(parts[7], 10) || 1,
+            markers: parseInt(parts[8], 10) || 0,
+            cards: parseInt(parts[9], 10) || 0,
+          };
+        }
+      } catch (_) {}
+    }
+
+    function fmtPct(v) {
+      return v > 0 && v < 1 ? v.toFixed(1).replace('.', lang === 'pt' ? ',' : '.') + '%' : Math.floor(v) + '%';
+    }
+
+    function render() {
+      const pt = lang === 'pt';
+      document.documentElement.lang = pt ? 'pt-BR' : 'en';
+      document.getElementById('bPt').classList.toggle('on', pt);
+      document.getElementById('bEn').classList.toggle('on', !pt);
+      document.getElementById('badge').textContent = pt ? 'DUELO EM LEONIDA' : 'LEONIDA DUEL';
+      document.getElementById('pctLbl').textContent = pt ? 'META DOS 100%' : '100% GOAL';
+      document.getElementById('lTrophies').textContent = pt ? 'Troféus' : 'Trophies';
+      document.getElementById('lCards').textContent = pt ? 'Cartas' : 'Card Sets';
+      document.getElementById('lMarkers').textContent = pt ? 'Pontos' : 'Markers';
+      document.getElementById('copyBtn').textContent = pt ? 'Copiar' : 'Copy';
+      document.getElementById('openBtn').textContent = pt ? 'Abrir duelo no LeonidaGPS' : 'Open duel in LeonidaGPS';
+      document.getElementById('playBtn').textContent = pt ? 'Baixar grátis na Google Play' : 'Get it free on Google Play';
+      document.getElementById('disc').textContent = pt ? 'App não oficial de fãs · ' : 'Unofficial fan app · ';
+      document.getElementById('priv').textContent = pt ? 'Privacidade' : 'Privacy';
+
+      if (data) {
+        document.getElementById('title').textContent = pt ? `${data.tag} te desafiou!` : `${data.tag} challenged you!`;
+        document.getElementById('subtitle').textContent = pt
+          ? `${data.con} · Capítulo ${data.ch} · Compare troféu por troféu no app!`
+          : `${data.con} · Chapter ${data.ch} · Compare trophy by trophy in the app!`;
+        document.getElementById('pct').textContent = fmtPct(data.pct);
+        document.getElementById('sTrophies').textContent = `${data.tDone}/${data.tTot}`;
+        document.getElementById('sCards').textContent = `${data.cards}/18`;
+        document.getElementById('sMarkers').textContent = `${data.markers}`;
+      } else {
+        document.getElementById('title').textContent = pt ? 'Você foi desafiado!' : 'You were challenged!';
+        document.getElementById('subtitle').textContent = pt
+          ? 'Abra no LeonidaGPS e use o código abaixo para comparar seu progresso.'
+          : 'Open in LeonidaGPS and use the code below to compare progress.';
+      }
+
+      if (/^LEO-[A-Z2-9]{4,6}$/.test(code)) {
+        document.getElementById('codeTxt').textContent = code;
+        const q = `c=${encodeURIComponent(code)}${d ? '&d=' + encodeURIComponent(d) : ''}`;
+        document.getElementById('openBtn').href =
+          `intent://c?${q}#Intent;scheme=leonidagps;package=br.com.goes.leonidamap;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
+      } else {
+        document.getElementById('codeWrap').style.display = 'none';
+      }
+    }
+
+    document.getElementById('bPt').onclick = () => { lang = 'pt'; render(); };
+    document.getElementById('bEn').onclick = () => { lang = 'en'; render(); };
+    document.getElementById('copyBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      document.getElementById('copyBtn').textContent = lang === 'pt' ? 'Copiado!' : 'Copied!';
+    };
+    render();
+  </script>
+</body>
+</html>
