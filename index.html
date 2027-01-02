@@ -77,10 +77,18 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.5px}
 .pin:hover,.pin.on{transform:scale(calc(var(--inv,1)*1.28));z-index:5;box-shadow:0 0 0 4px #ffffff44,0 4px 14px #000c}
 .pin svg{width:17px;height:17px;fill:#fff;position:static}
 .pin .n{position:absolute;top:-11px;right:-11px;width:20px;height:20px;border-radius:50%;background:var(--cyan);color:#052;font:800 11px system-ui;display:none;place-items:center;border:2px solid #0c2a35}
-.route .pin .n{display:grid}
-.peg{position:absolute;width:26px;height:40px;margin:-34px 0 0 -13px;pointer-events:none;display:none}
-.peg i{position:absolute;left:4px;top:0;width:18px;height:18px;border-radius:50%;background:#ff8a00;border:2px solid #7a3d00}
-.peg b{position:absolute;left:0;top:16px;width:26px;height:24px;border-radius:11px 11px 5px 5px;background:#ff8a00;border:2px solid #7a3d00}
+.route .pin:not(.in-route){opacity:.24;transform:scale(calc(var(--inv,1)*.8))}
+.route .pin.in-route .n{display:grid}
+.pin.done{background:#10b981!important;opacity:.55!important}
+.peg{position:absolute;width:28px;height:42px;margin:-36px 0 0 -14px;pointer-events:auto;cursor:grab;display:none;z-index:8;filter:drop-shadow(0 4px 8px #000b);transform:scale(var(--inv,1));transform-origin:50% 90%;touch-action:none}
+.peg.dragging{cursor:grabbing;filter:drop-shadow(0 8px 14px #000e)}
+.peg::before{content:"";position:absolute;left:-4px;bottom:-4px;width:36px;height:14px;border-radius:50%;background:#19e3d133;border:1.5px solid #19e3d1aa;animation:pegPulse 1.6s ease-out infinite}
+@keyframes pegPulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.peg i{position:absolute;left:5px;top:0;width:18px;height:18px;border-radius:50%;background:#ff9f1c;border:2.5px solid #fff;box-shadow:0 2px 6px #0008}
+.peg b{position:absolute;left:1px;top:16px;width:26px;height:24px;border-radius:11px 11px 6px 6px;background:linear-gradient(180deg,#ff9f1c,#ea580c);border:2.5px solid #fff}
+.peg-hint{position:absolute;left:50%;top:116px;transform:translateX(-50%);z-index:15;background:#ff9f1ce8;color:#12061c;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px #0009;white-space:nowrap;display:none;pointer-events:none}
+.stage.placing-peg{cursor:crosshair}
+.stage.placing-peg .world{cursor:crosshair}
 .hud{position:absolute;left:10px;right:10px;top:30px;z-index:10;pointer-events:none}
 .search{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#12102aF2;border:1px solid #ffffff1c;border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px #0008}
 .search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:12.5px;min-width:0}
@@ -92,13 +100,19 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.5px}
 .dock{position:absolute;right:10px;bottom:70px;z-index:10;display:flex;flex-direction:column;gap:5px;background:#12102aF2;border-radius:26px;padding:6px;border:1px solid #ffffff18}
 .dock button{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff10;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
 .dock button.on{background:#19e3d133;color:var(--cyan)}
+.dock button#bPeg.on{background:#ff9f1c38;color:var(--orange)}
 .dock button svg{width:18px;fill:currentColor}
 .bottombar{position:absolute;left:10px;right:10px;bottom:10px;z-index:10;display:flex;gap:8px;align-items:center}
 .chip{background:#12102aF2;border:1px solid #ffffff18;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap}
 .chip.guide{background:#2a0f3aF2;border-color:#ff2d8f88;margin-left:auto}
 .chip.guide small{display:block;color:var(--orange);font-weight:600;font-size:9.5px;line-height:1.1}
-.routecard{position:absolute;left:10px;right:62px;bottom:62px;z-index:11;background:#150a2bF5;border:1px solid #ff2d8f66;border-radius:14px;padding:8px 12px;display:none;align-items:center;gap:8px}
-.routecard b{font-size:12px}.routecard small{display:block;color:var(--mut);font-size:10.5px}
+.routecard{position:absolute;left:10px;right:62px;bottom:62px;z-index:11;background:#150a2bF5;border:1px solid #19e3d177;border-radius:14px;padding:8px 10px 8px 12px;display:none;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 8px 24px #000a}
+.routecard>div{min-width:0;flex:1}
+.routecard b{font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.routecard small{display:block;color:var(--mut);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-done,.rc-reset{flex:none;border:0;border-radius:999px;height:30px;padding:0 11px;font:800 12px system-ui;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.rc-done{background:var(--cyan);color:#042429;box-shadow:0 0 12px #19e3d144}
+.rc-reset{background:var(--orange);color:#1f0e00}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:78%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;background:linear-gradient(180deg,#3a0f4a,#150a2b 26%);border-radius:22px 22px 0 0;padding:14px 16px 16px;transform:translateY(105%);visibility:hidden;pointer-events:none;transition:transform .28s ease,visibility .28s ease;box-shadow:0 -12px 34px #000c}
 .sheet::-webkit-scrollbar{width:4px}
 .sheet::-webkit-scrollbar-track{background:transparent}
@@ -287,8 +301,9 @@ footer a{text-decoration:underline}
 <div class="world" id="world"><img id="mimg" src="./assets/map-day.webp" alt="Mapa de Leonida"><svg id="rsvg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg><div id="layer"></div><div class="peg" id="peg"><i></i><b></b></div></div>
 <div class="hud"><div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" placeholder="Buscar em Leonida..." autocomplete="off"></div>
 <div class="pills" id="pills"></div></div>
-<div class="dock"><button id="bRoute" title="Rota GPS"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 20.3 12 17l7.5 3.3z"/></svg></button><button id="bIn">+</button><button id="bOut">−</button><button id="bReset">◎</button></div>
-<div class="routecard" id="rcard"><div><b id="rt">Rota Demo (5)</b><small id="rs">Toque nos pinos numerados</small></div></div>
+<div class="peg-hint" id="pegHint">Toque no mapa para soltar o boneco</div>
+<div class="dock"><button id="bPeg" title="Posicionar boneco"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2-8 4.5V21h16v-2.5C20 16 16.4 14 12 14z"/></svg></button><button id="bRoute" title="Rota GPS"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 20.3 12 17l7.5 3.3z"/></svg></button><button id="bIn">+</button><button id="bOut">−</button><button id="bReset">◎</button></div>
+<div class="routecard" id="rcard"><div><b id="rt">Rota GPS</b><small id="rs">Toque em ✓ para avançar</small></div><button type="button" class="rc-done" id="rNext">✓</button></div>
 <div class="bottombar"><div class="chip" id="bDay">☀ Dia</div><a class="chip guide" href="#guias"><span>📖</span><span id="gchip">Guia &amp; Wiki<small>História · Platina</small></span></a></div>
 <div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sx">✕</button><div class="sheet-top"><span class="cat" id="sc"></span><span class="badge-tip" id="sbadge"></span></div><h3 id="st"></h3><div class="reg" id="sr"></div><img class="ph" id="sp" alt=""><p id="sd"></p><div id="stip"></div><div id="scode"></div>
 <div class="row"><a class="btn sm" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="Open in app (free)">Abrir no app (grátis)</a><a class="btn sm ghost" href="https://play.google.com/store/apps/details?id=br.com.goes.leonidamap" data-en="5,520+ points">5.520+ pontos</a></div></div>
@@ -299,10 +314,10 @@ footer a{text-decoration:underline}
 <p data-en="Every marker in LeonidaGPS shows exactly what you get, keypad passwords, missable alerts and how to unlock hidden rooms — all offline on Android.">No LeonidaGPS, cada marcador mostra o que você ganha, senhas de portas/cofres, alertas de perdíveis e como liberar locais secretos — tudo offline no Android.</p>
 <div class="spot-grid" id="spotGrid"></div>
 <div class="map-tips">
-<span data-en="🖱 Drag &amp; zoom on the phone">🖱 Arraste e dê zoom no celular</span>
+<span data-en="🧍 Drop or drag the orange pegman">🧍 Solte ou arraste o boneco laranja</span>
+<span data-en="🧭 Optimal GPS route recalculates live">🧭 A rota recalcula ao vivo na hora</span>
+<span data-en="✓ Tap ✓ to advance stop by stop">✓ Toque em ✓ para avançar cada parada</span>
 <span data-en="🌙 Toggle Day / Night">🌙 Troque Dia / Noite</span>
-<span data-en="🧭 Tap the arrow for GPS route">🧭 Toque na seta para Rota GPS</span>
-<span data-en="🔎 Search: barbie, brian, bunker, rhino">🔎 Busque: barbie, brian, bunker, rhino</span>
 </div>
 </div>
 </div>
@@ -446,7 +461,6 @@ const P=[
 
 const SPOT_IDS=['mush','bunker','rhino','g','officer','clown'];
 const RL=[['Leonida Keys',.54371,.77601],['Port Gellhorn',.38132,.38022],['Vice City',.61845,.55758],['Ambrosia',.52977,.38294],['Grassrivers',.49932,.72192],['Mount Kalaga',.50048,.27249],['Vice Beach',.70091,.5055]];
-const ROUTE=['a','b','d','e','clown'];
 const stage=$('#stage'),world=$('#world'),layer=$('#layer'),S=2048;
 let sc=.5,tx=0,ty=0,min=.3,openPin=null;
 
@@ -494,7 +508,9 @@ function filt(){
     const hay=norm([p.t,p.tEn,p.r,p.cat,p.catEn,p.d,p.dEn,p.kw||''].join(' '));
     const ok=(cat==='all'||p.c===cat)&&(!q||hay.includes(q));
     p.el.style.display=ok?'grid':'none';
+    p.el.classList.toggle('done',doneIds.has(p.id));
   });
+  if(routeOn){lockedRouteIds=null;renderRoute(false);return}
   const f=P.filter(p=>p.el.style.display!=='none');
   if(q&&f.length===1)focus(f[0].x,f[0].y,1.35);
 }
@@ -532,34 +548,191 @@ function openSheet(p){
 }
 $('#sx').onclick=()=>{openPin=null;$('#sheet').classList.remove('open');$$('.pin').forEach(x=>x.classList.remove('on'));renderSpotCards()};
 
-let routeOn=false;
-function updateRouteText(){
-  $('#rt').textContent=t('Rota Demo (5) · #1 Apartamentos Bayside','Demo Route (5) · #1 Bayside Apartments');
-  $('#rs').textContent=t('Rota GPS simulada · toque nos pinos numerados','Simulated GPS route · tap the numbered pins');
-  $('#bRoute').title=t('Rota GPS','GPS Route');
+let routeOn=false,placingPeg=false,pegPos={x:.622,y:.492},doneIds=new Set(),activeRoute=[];
+let lockedRouteIds=null;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function computeOptimalRoute(origin,candidates,maxStops=6){
+  const rem=[...candidates],route=[];
+  let cur=origin;
+  while(rem.length&&route.length<maxStops){
+    let bestI=0,bestD=dist(cur,rem[0]);
+    for(let i=1;i<rem.length;i++){const d=dist(cur,rem[i]);if(d<bestD){bestD=d;bestI=i}}
+    cur=rem.splice(bestI,1)[0];
+    route.push(cur);
+  }
+  // 2-opt uncrossing pass keeping origin fixed as start point
+  const totalDist=seq=>{let s=seq.length?dist(origin,seq[0]):0;for(let i=1;i<seq.length;i++)s+=dist(seq[i-1],seq[i]);return s};
+  let improved=true;
+  while(improved){
+    improved=false;
+    for(let i=0;i<route.length-1;i++){
+      for(let j=i+1;j<route.length;j++){
+        const prev=i===0?origin:route[i-1];
+        const a=route[i],b=route[j],next=j<route.length-1?route[j+1]:null;
+        const curCost=dist(prev,a)+(next?dist(b,next):0);
+        const swapCost=dist(prev,b)+(next?dist(a,next):0);
+        if(swapCost+1e-6<curCost){
+          const sub=route.slice(i,j+1).reverse();
+          route.splice(i,sub.length,...sub);
+          improved=true;
+        }
+      }
+    }
+  }
+  void totalDist;
+  return route;
 }
-$('#bRoute').onclick=function(){
-  routeOn=!routeOn;this.classList.toggle('on',routeOn);
-  const sv=$('#rsvg'),peg=$('#peg');layer.classList.toggle('route',routeOn);
+function updatePegHint(){
+  $('#pegHint').textContent=t('Toque no mapa para soltar o boneco','Tap the map to drop the pegman');
+  $('#pegHint').style.display=placingPeg?'block':'none';
+  $('#bPeg').classList.toggle('on',placingPeg);
+  $('#bPeg').title=t('Posicionar boneco','Place pegman');
+  stage.classList.toggle('placing-peg',placingPeg);
+}
+function updateRouteText(){
+  $('#bRoute').title=t('Rota GPS','GPS Route');
+  const btn=$('#rNext');
+  if(!routeOn)return;
+  if(!activeRoute.length){
+    $('#rt').textContent=t('Rota concluída! 🎉','Route finished! 🎉');
+    $('#rs').textContent=t('Toque em ↺ para recomeçar','Tap ↺ to restart');
+    btn.className='rc-reset';btn.textContent='↺';btn.title=t('Reiniciar rota','Restart route');
+    return;
+  }
+  const first=activeRoute[0];
+  $('#rt').textContent=`#1 ${t(first.t,first.tEn)}`;
+  $('#rs').textContent=t(`${activeRoute.length} paradas · arraste o boneco ou toque ✓`,`${activeRoute.length} stops · drag pegman or tap ✓`);
+  btn.className='rc-done';btn.textContent='✓';btn.title=t('Marcar concluída','Mark complete');
+}
+function renderRoute(shouldFocus=false){
+  const sv=$('#rsvg'),peg=$('#peg');
+  P.forEach(p=>{p.el.classList.remove('in-route');p.el.classList.toggle('done',doneIds.has(p.id))});
+  layer.classList.toggle('route',routeOn);
+  $('#bRoute').classList.toggle('on',routeOn);
   $('#rcard').style.display=routeOn?'flex':'none';
-  if(routeOn){
+  if(!routeOn){sv.innerHTML='';peg.style.display='none';activeRoute=[];return}
+
+  const q=norm($('#q').value.trim());
+  const candidates=P.filter(p=>{
+    const hay=norm([p.t,p.tEn,p.r,p.cat,p.catEn,p.d,p.dEn,p.kw||''].join(' '));
+    return (cat==='all'||p.c===cat)&&(!q||hay.includes(q))&&!doneIds.has(p.id);
+  });
+  if(lockedRouteIds){
+    const byId=new Map(candidates.map(p=>[p.id,p]));
+    activeRoute=lockedRouteIds.map(id=>byId.get(id)).filter(Boolean);
+    lockedRouteIds=activeRoute.map(p=>p.id);
+  } else {
+    activeRoute=computeOptimalRoute(pegPos,candidates,6);
+    lockedRouteIds=activeRoute.map(p=>p.id);
+  }
+
+  peg.style.display='block';
+  peg.style.left=(pegPos.x*100)+'%';
+  peg.style.top=(pegPos.y*100)+'%';
+
+  if(!activeRoute.length){
+    sv.innerHTML='';
     updateRouteText();
-    const pts=ROUTE.map(i=>P.find(p=>p.id===i));
-    sv.innerHTML=`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#0a3b44" stroke-width=".0042" stroke-linejoin="round"/><polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#19e3d1" stroke-width=".0026" stroke-dasharray=".008 .005" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="0" to="-.026" dur="1s" repeatCount="indefinite"/></polyline>`;
-    pts.forEach((p,i)=>{p.el.querySelector('.n').textContent=i+1;p.el.style.display='grid'});
-    peg.style.display='block';peg.style.left=(pts[0].x*100-.7)+'%';peg.style.top=(pts[0].y*100+.2)+'%';
-    const b=pts.reduce((a,p)=>[Math.min(a[0],p.x),Math.max(a[1],p.x),Math.min(a[2],p.y),Math.max(a[3],p.y)],[1,0,1,0]);
-    focus((b[0]+b[1])/2,(b[2]+b[3])/2,Math.min(2,.55/Math.max(b[1]-b[0],b[3]-b[2])*stage.clientHeight/S*1.3));
-  } else {sv.innerHTML='';peg.style.display='none';filt()}
+    return;
+  }
+
+  const linePts=[pegPos,...activeRoute].map(p=>p.x+','+p.y).join(' ');
+  sv.innerHTML=
+    `<polyline points="${linePts}" fill="none" stroke="#062830cc" stroke-width=".0085" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<polyline points="${linePts}" fill="none" stroke="#19e3d144" stroke-width=".012" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<polyline points="${linePts}" fill="none" stroke="#19e3d1" stroke-width=".0042" stroke-dasharray=".012 .008" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="0" to="-.04" dur="1.1s" repeatCount="indefinite"/></polyline>`;
+
+  activeRoute.forEach((p,i)=>{
+    p.el.classList.add('in-route');
+    p.el.querySelector('.n').textContent=i+1;
+    p.el.style.display='grid';
+  });
+  updateRouteText();
+
+  if(shouldFocus){
+    const all=[pegPos,...activeRoute];
+    const b=all.reduce((a,p)=>[Math.min(a[0],p.x),Math.max(a[1],p.x),Math.min(a[2],p.y),Math.max(a[3],p.y)],[1,0,1,0]);
+    const spanX=Math.max(.08,b[1]-b[0]),spanY=Math.max(.08,b[3]-b[2]);
+    // Leave safe margins for search bar/pills (top), dock (right), and route card/bottom bar (bottom)
+    const leftPad=22,dockPad=98,topPad=120,botPad=126;
+    const availW=Math.max(120,stage.clientWidth-leftPad-dockPad);
+    const availH=Math.max(180,stage.clientHeight-topPad-botPad);
+    const z=Math.min(1.22,Math.max(min,Math.min(availW/(spanX*S),availH/(spanY*S))));
+    sc=z;
+    const cx=(b[0]+b[1])/2,cy=(b[2]+b[3])/2;
+    const safeCenterX=leftPad+availW/2;
+    const safeCenterY=topPad+availH/2;
+    tx=safeCenterX-cx*S*sc;
+    ty=safeCenterY-cy*S*sc;
+    world.style.transition='transform .55s';apply();setTimeout(()=>world.style.transition='',600);
+  }
+}
+$('#bPeg').onclick=()=>{placingPeg=!placingPeg;updatePegHint()};
+$('#bRoute').onclick=()=>{
+  routeOn=!routeOn;
+  lockedRouteIds=null;
+  if(!routeOn)placingPeg=false;
+  updatePegHint();
+  if(routeOn)renderRoute(true);else{renderRoute(false);filt()}
 };
+$('#rNext').onclick=()=>{
+  if(!activeRoute.length){doneIds.clear();lockedRouteIds=null;renderRoute(true);return}
+  const first=activeRoute[0];
+  doneIds.add(first.id);
+  if(lockedRouteIds)lockedRouteIds=lockedRouteIds.filter(id=>id!==first.id);
+  pegPos={x:first.x,y:first.y};
+  renderRoute(false);
+};
+
+// Direct pegman dragging — live route recalculation!
+let pegDrag=null;
+const pegEl=$('#peg');
+pegEl.addEventListener('pointerdown',e=>{
+  e.stopPropagation();
+  pegDrag={x:e.clientX,y:e.clientY,ox:pegPos.x,oy:pegPos.y};
+  pegEl.classList.add('dragging');
+  pegEl.setPointerCapture(e.pointerId);
+});
+pegEl.addEventListener('pointermove',e=>{
+  if(!pegDrag)return;
+  e.stopPropagation();
+  pegPos={
+    x:Math.max(.03,Math.min(.97,pegDrag.ox+(e.clientX-pegDrag.x)/(S*sc))),
+    y:Math.max(.03,Math.min(.97,pegDrag.oy+(e.clientY-pegDrag.y)/(S*sc))),
+  };
+  routeOn=true;
+  lockedRouteIds=null;
+  renderRoute(false);
+});
+['pointerup','pointercancel'].forEach(ev=>pegEl.addEventListener(ev,e=>{
+  if(!pegDrag)return;
+  e.stopPropagation();
+  pegDrag=null;
+  pegEl.classList.remove('dragging');
+}));
 
 let day=true;
 function updateDayText(){$('#bDay').textContent=day?t('☀ Dia','☀ Day'):t('🌙 Noite','🌙 Night')}
 $('#bDay').onclick=function(){day=!day;$('#mimg').src='./assets/map-'+(day?'day':'night')+'.webp';updateDayText()};
 
-// pan/zoom
+// pan/zoom + tap-to-drop pegman
 let drag=null;const pts=new Map();let pd=0;
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('.hud,.dock,.sheet,.bottombar,.routecard,.pin'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId);if(pts.size==2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.hud,.dock,.sheet,.bottombar,.routecard,.pin,.peg'))return;
+  if(placingPeg){
+    const rect=stage.getBoundingClientRect();
+    const nx=((e.clientX-rect.left)-tx)/(S*sc);
+    const ny=((e.clientY-rect.top)-ty)/(S*sc);
+    pegPos={x:Math.max(.03,Math.min(.97,nx)),y:Math.max(.03,Math.min(.97,ny))};
+    placingPeg=false;
+    routeOn=true;
+    lockedRouteIds=null;
+    updatePegHint();
+    renderRoute(false);
+    return;
+  }
+  pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId);if(pts.size==2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
+});
 stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd){sc*=d/pd;apply()}pd=d}else if(drag){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()}});
 ['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,e=>{pts.delete(e.pointerId);pd=0;drag=null}));
 stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey)return;e.preventDefault();zoomAt(e.deltaY<0?1.15:.87,e.offsetX,e.offsetY)},{passive:false});
@@ -737,6 +910,7 @@ function syncLang(){
   renderPills();
   renderSpotCards();
   updateDayText();
+  updatePegHint();
   updateRouteText();
   if(openPin)openSheet(openPin);
   rg();
