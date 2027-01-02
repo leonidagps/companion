@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leonidagps.github.io/companion/sitemap.xml
